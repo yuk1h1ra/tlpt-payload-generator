@@ -4,7 +4,7 @@ UKC の 18 フェーズと MITRE ATT&CK の分類名を参照しながら、TLPT
 
 ## 画面の概要
 
-- 全 18 フェーズのうち、見本がある 15 フェーズ（3〜17）で 121 グループ・251 件を表示します。左のツリーでテクニックとプロシージャを選び、右のプレビューで内容を確認します。見本はすべて Windows 10/11・Server 2019/2022 を想定した Windows 専用の例です（Linux/macOS/クラウド専用の見本は含めません）。
+- 全 18 フェーズのうち、見本がある 15 フェーズ（3〜17）で 124 グループ・276 件を表示します。左のツリーでテクニックとプロシージャを選び、右のプレビューで内容を確認します。見本はすべて Windows 10/11・Server 2019/2022 を想定した Windows 専用の例です（Linux/macOS/クラウド専用の見本は含めません）。
 - 横レールには 18 フェーズの正式な英語名を番号付きで表示し、IN（初期侵入）・THROUGH（内部伝播）・OUT（目的遂行）の 3 帯を見出しと控えめな色（ローズ／アンバー／ティール）で区別します。各帯は `role="group"` と帯名の `aria-label` を持ち、帯見出しは狭い画面でも省略しません。現在フェーズは反転表示です。
 - レールは常に 1 段のストリップで、広い画面では 3 帯を横幅に配分し、狭い画面・低い高さではセル幅を保って横スクロールします。フェーズ名は 11px 以上を目安にし、セルは最長単語より狭くならないようにしています。表示例のないフェーズは「例なし」を併記し、読めるコントラストを保ちます。横スクロールはキーボードの左右矢印・Home/End でも操作できます。
 - 幅 700px 以下では 2 列固定をやめて 1 列にし、ページ全体の縦スクロールで本文に到達できるようにします。高さが低い画面（720×430 など）でも、選択中のプロシージャ名・参照技法（ID・英語名・日本語名）・注意書きは省略せず、1 行に詰めて表示します（全文は `title` でも確認可能）。設定モーダルの説明も低い高さでは 1 行要約に切り替わります。
@@ -54,7 +54,7 @@ tlpt-payload-generator/
 | `.github/workflows/ci.yml` | Pull Request でビルド・検証のみを実行するワークフロー。Pages へのデプロイは行わない。 |
 | `src/template.html` | 画面の HTML・CSS・JS テンプレート。`DATA` と script/style ハッシュを差し込みます。右ペインのインライン入力は実行時に JavaScript で生成します。 |
 | `src/build.py` | `src/template.html` と `src/data/*` を読み、`dist/site/index.html` を生成するビルドスクリプト。 |
-| `src/data/payload-commands.yaml` | 表示内容の YAML 正本。18 フェーズ、121 グループ、251 件の見本と各エントリの参考リンク（1〜4 件）を管理します。PyYAML の安全なローダーで読み込み、重複キーはビルドエラーになります。 |
+| `src/data/payload-commands.yaml` | 表示内容の YAML 正本。18 フェーズ、124 グループ、276 件の見本と各エントリの参考リンク（1〜4 件）を管理します。PyYAML の安全なローダーで読み込み、重複キーはビルドエラーになります。 |
 | `src/data/attack-catalog.json` | 技法 ID・英語名・日本語名の参照カタログ。 |
 | `src/data/MITRE-LICENSE.txt` | MITRE ATT&CK の著作権表示・利用条件。 |
 | `tools/package.py` | ビルドと検証の入口。`--check` で既存出力と再生成結果の一致および安全検査を実行。`--help` で使い方を表示。 |
@@ -119,6 +119,26 @@ MITRE ATT&CK、Atomic Red Team、LOLBAS、HackTricks、PayloadsAllTheThings、Th
 - 横展開・持ち出し: Restricted Admin RDP、`winrs`、`T1029 Scheduled Transfer`
 - 既存コマンドの修正: Procdump/PsExec の `-accepteula` 追加、Invoke-WebRequest の `-UseBasicParsing`、MSBuild/InstallUtil のフルパス化、rundll32 JavaScript の `document.write();` 追加、VM 判別への Hyper-V 追加、ブラウザ資格情報注記の App-Bound Encryption 追記、VSS 注記の誤記修正
 
+### Orange Cyberdefense AD Mindmap レビューでの追加
+
+Orange Cyberdefense の AD mindmap（2025-03 版、`ocd-mindmaps/excalimap/mindmap/ad/*.md` と `conf.yml`）を確認し、Windows 専用方針に合う未収録の手順を追加しました。
+
+- 新規エントリ（3 エントリ / 9 見本）
+  - `T1649 Steal or Forge Authentication Certificates`（P13、ADCS の CA 情報確認・脆弱なテンプレート列挙・証明書要求・ROE 注記）
+  - `T1072 Software Deployment Tools`（P14、SharpSCCM によるサイト情報確認・クライアントプッシュ・ROE 注記）
+  - `T1563.002 RDP Hijacking`（P14、`tscon.exe` によるセッション引き継ぎ・ROE 注記）
+- 既存エントリへの追加見本（10 エントリ / 16 見本）
+  - `T1098`: `net group "Domain Admins" ... /add /domain` と ACL 悪用の前提注記
+  - `T1087.002`: SharpHound による AD 情報収集と前提注記
+  - `T1201`: `Get-ADDefaultDomainPasswordPolicy` / `Get-ADFineGrainedPasswordPolicy`
+  - `T1482`: .NET の `GetAllTrustRelationships()` によるトラスト列挙
+  - `T1003.001` / `T1003.002` / `T1003.004`: mimikatz による LSASS・SAM・LSA シークレット取得
+  - `T1558.001`: トラストキー取得と SID-History 付き Golden Ticket、ROE 注記
+  - `T1550.002`: Rubeus による Overpass the Hash
+  - `T1550.003`: Rubeus によるチケットダンプと S4U 委任悪用
+- 追加した OCD リファレンス（13 件）は `adcs.md`、`acl.md`、`valid_user.md`、`authenticated.md`、`trusts.md`、`admin.md`、`lat_move.md`、`sccm.md` の該当ページです。
+- 見送り: impacket/nxc/certipy/bloodhound-python/ldeep/responder/ntlmrelayx/coercer など Linux 専用ツール、Zerologon・PrintNightmare・ProxyShell・Log4Shell・Veeam など脆弱性エクスプロイト、DSRM・Skeleton Key・Custom SSP など認証基盤の広範な改変、MSSQL/OUned/GMSA/LAPS など Windows 標準手順・ATT&CK 対応が不明確なもの（理由は完了レポート参照）。既収録の Kerberoast・AS-REP・DCSync・GPP cpassword・nltest／GPResult 等は重複を避けて見送りました。
+
 ### 低頻度・陳腐化 TTP の削除
 
 TLPT／レッドチーム実務での使用頻度と検知・検証価値を見直し、以下を削除しました。
@@ -131,9 +151,9 @@ TLPT／レッドチーム実務での使用頻度と検知・検証価値を見�
 
 ### 参考リンク（References）
 
-各エントリには、その手法・コマンドに対応する公開資料への参考リンクを 1〜4 件付与しています（合計 262 件、121 エントリすべてに 1 件以上）。
+各エントリには、その手法・コマンドに対応する公開資料への参考リンクを 1〜4 件付与しています（合計 281 件、124 エントリすべてに 1 件以上）。
 
-- 内訳: MITRE ATT&CK 121 件、Atomic Red Team 102 件、LOLBAS 13 件、HackTricks 10 件、The Hacker Recipes 8 件、PayloadsAllTheThings 7 件、ired.team 1 件。
+- 内訳: MITRE ATT&CK 124 件、Atomic Red Team 105 件、Orange Cyberdefense AD Mindmap 13 件、LOLBAS 13 件、HackTricks 10 件、The Hacker Recipes 8 件、PayloadsAllTheThings 7 件、ired.team 1 件。
 - 全 URL は実在・到達可能であることを確認済みです。固有ページが見つからないエントリは MITRE ATT&CK の該当技術ページを確実なリファレンスとして使っています。GTFOBins は Linux 向けのため Windows 専用方針の本データでは使用していません。
 - URL はビルド時に `urlsplit` で `https`・ホスト必須・資格情報なし・制御文字なしを検証し、`tools/package.py --check` でも生成データを再検証します。画面側でも `new URL()` で `https:` のみを許可して描画します。
 - 画面では詳細パネル末尾（コピー結果の下）に「参考リンク N件」と注記「外部サイト・新しいタブで開きます」を表示します。1 行 1 件の縦リストで、1〜3 件は全件表示、4 件以上は先頭 3 件と `<details>`（「ほか N 件を表示」）に分けます。各リンクは `target="_blank" rel="noopener noreferrer"` で開き、スクリーンリーダー向けに外部サイト・新しいタブで開く旨を付加します。
@@ -141,7 +161,7 @@ TLPT／レッドチーム実務での使用頻度と検知・検証価値を見�
 
 ### 残る中・低優先度候補
 
-中優先度の一部は上記レビューで追加しました。未追加の中優先度候補には、初期アクセス（`T1566.003`、`T1566.004`、`T1078.004`、`T1195`）、実行（`T1059.005`〜`.007`、`T1204.004`、`T1106`、`T1072`）、永続化（`T1547.005`、`T1546.007`、`T1546.016`）、権限昇格（`T1548.001`、`T1548.003`、`T1548.004`、`T1611`）、防御回避（`T1027.006`、`T1027.010`、`T1036.005`、`T1218.001`、`T1218.002`、`T1218.012`、`T1218.014`）、資格情報アクセス（`T1003.007`、`T1003.008`、`T1552.004`、`T1552.005`、`T1649`、`T1606`、`T1528`、`T1110.003`）、横展開（`T1021.005`、`T1021.007`、`T1021.008`、`T1550.004`、`T1534`）、C2（`T1071.002`、`T1071.003`、`T1001`、`T1090.001`〜`.004`、`T1568`、`T1665`）、収集（`T1119`、`T1074.001`、`T1530`、`T1185`、`T1602`、`T1025`）、持ち出し（`T1020`、`T1030`、`T1048.001`、`T1048.003`）があります。低優先度・あえて載せない方針のものとして、破壊的影響（`T1485`、`T1486`、`T1490`、`T1496`、`T1498`、`T1499`）、証跡・防御機能の改変（`T1685`、`T1686`、`T1553`、`T1070.006`）、認証基盤の改変（`T1556`、`T1557`）、モバイル/ICS 領域などがあり、ROE・隔離環境・対象限定なしには追加しない方針です。
+中優先度の一部は上記レビューで追加しました。未追加の中優先度候補には、初期アクセス（`T1566.003`、`T1566.004`、`T1078.004`、`T1195`）、実行（`T1059.005`〜`.007`、`T1204.004`、`T1106`）、永続化（`T1547.005`、`T1546.007`、`T1546.016`）、権限昇格（`T1548.001`、`T1548.003`、`T1548.004`、`T1611`）、防御回避（`T1027.006`、`T1027.010`、`T1036.005`、`T1218.001`、`T1218.002`、`T1218.012`、`T1218.014`）、資格情報アクセス（`T1003.007`、`T1003.008`、`T1552.004`、`T1552.005`、`T1606`、`T1528`、`T1110.003`）、横展開（`T1021.005`、`T1021.007`、`T1021.008`、`T1550.004`、`T1534`）、C2（`T1071.002`、`T1071.003`、`T1001`、`T1090.001`〜`.004`、`T1568`、`T1665`）、収集（`T1119`、`T1074.001`、`T1530`、`T1185`、`T1602`、`T1025`）、持ち出し（`T1020`、`T1030`、`T1048.001`、`T1048.003`）があります。低優先度・あえて載せない方針のものとして、破壊的影響（`T1485`、`T1486`、`T1490`、`T1496`、`T1498`、`T1499`）、証跡・防御機能の改変（`T1685`、`T1686`、`T1553`、`T1070.006`）、認証基盤の改変（`T1556`、`T1557`）、モバイル/ICS 領域などがあり、ROE・隔離環境・対象限定なしには追加しない方針です。
 
 ## ローカルでのビルドと確認
 
@@ -154,7 +174,7 @@ python3 tools/package.py --check
 ```
 
 - `python3 tools/package.py` は `src/template.html` と `src/data/*` から `dist/site/index.html` を生成し、内容を検証します。同じ入力からは常に同じ HTML が生成されます。
-- `python3 tools/package.py --check` は既存の `dist/site/index.html` を再生成結果とバイト単位で比較し、単一 HTML、script/style ハッシュと CSP、script ブロック数、examples の件数・形（18 フェーズ・フェーズ3〜17の121グループ・251件・フェーズ18は空、サブテクニックの親参照）、カタログとの ID・名称一致とサンプル ID の一意性・形式、参考リンク（1〜4 件・ラベルと URL・https のみ・重複なし）、ラベルの長さ・重複・空本文の不在、本文の完全重複の不在、静的な8個の input とフィールド順、PASS 固定マスク、設定ダイアログと設定ボタン、旧参照 UI／カタログの不在、外部通信・フォーム・危険 API の不在（許可するクリップボード書き込みとコピー限定フォールバック以外）、プライベートパス・未置換プレースホルダの不在、バージョンを検証します。右ペインのインライン入力は実行時生成のため、静的な input 数の検証は従来どおり 8 個です。ファイルは変更しません。
+- `python3 tools/package.py --check` は既存の `dist/site/index.html` を再生成結果とバイト単位で比較し、単一 HTML、script/style ハッシュと CSP、script ブロック数、examples の件数・形（18 フェーズ・フェーズ3〜17の124グループ・276件・フェーズ18は空、サブテクニックの親参照）、カタログとの ID・名称一致とサンプル ID の一意性・形式、参考リンク（1〜4 件・ラベルと URL・https のみ・重複なし）、ラベルの長さ・重複・空本文の不在、本文の完全重複の不在、静的な8個の input とフィールド順、PASS 固定マスク、設定ダイアログと設定ボタン、旧参照 UI／カタログの不在、外部通信・フォーム・危険 API の不在（許可するクリップボード書き込みとコピー限定フォールバック以外）、プライベートパス・未置換プレースホルダの不在、バージョンを検証します。右ペインのインライン入力は実行時生成のため、静的な input 数の検証は従来どおり 8 個です。ファイルは変更しません。
 - `python3 tools/package.py --help` は使い方を表示します。
 - `python3 src/build.py` でも同じ HTML を生成できます（任意で出力先パスを指定可能）。
 

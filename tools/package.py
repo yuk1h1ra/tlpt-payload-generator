@@ -64,9 +64,10 @@ def validate(data):
         require(len(g) == 4 and type(g[0]) is int and isinstance(g[1], str) and g[1] and isinstance(g[2], list) and type(g[3]) is dict, 'Group must have 4 elements with ref object')
         require(build.PHASE_MIN <= g[0] <= build.PHASE_MAX, 'Invalid group phase: ' + str(g[0]))
         group_phases.add(g[0])
-        require(set(g[3]) == {'id', 'en', 'ja'} and all(isinstance(v, str) and v for v in g[3].values()), 'Invalid group reference')
+        require(set(g[3]) == {'id', 'en', 'ja', 'references'} and all(isinstance(v, str) and v for v in (g[3]['id'], g[3]['en'], g[3]['ja'])), 'Invalid group reference')
         tid = g[3]['id']
         require(re.fullmatch(r'T[0-9]{4}(?:\.[0-9]{3})?', tid), 'Invalid group ID: ' + str(tid))
+        build.validate_references(g[3]['references'], tid)
         if '.' in tid:
             sub_parents.add(tid.split('.')[0])
         rows = g[2]

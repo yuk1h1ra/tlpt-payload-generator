@@ -6,6 +6,7 @@ import re
 import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from urllib.parse import urlsplit
 
 try:
     import yaml
@@ -35,6 +36,35 @@ TEXT_PREFIXES = ('（note）', '（設定型）', '（成果物型）', '（シ�
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+REFERENCE_COUNT_MAX = 4
+REFERENCE_LABEL_MAX = 80
+
+
+def validate_references(references, entry_id):
+    require(isinstance(references, list) and 1 <= len(references) <= REFERENCE_COUNT_MAX,
+            'Invalid reference list in '+entry_id)
+    seen_urls = set()
+    for item in references:
+        require(isinstance(item, dict) and set(item) == {'label','url'}, 'Invalid reference record in '+entry_id)
+        label, url = item['label'], item['url']
+        require(isinstance(label, str) and label.strip() == label and 0 < len(label) <= REFERENCE_LABEL_MAX,
+                'Invalid reference label in '+entry_id)
+        require(isinstance(url, str) and url and len(url) <= 2048
+                and not any(ch.isspace() or ord(ch) < 0x20 or ord(ch) == 0x7f or ch == '\\' for ch in url),
+                'Invalid reference URL in '+entry_id)
+        try:
+            parts = urlsplit(url)
+            hostname = parts.hostname
+        except ValueError as exc:
+            raise ValueError('Invalid reference URL in '+entry_id) from exc
+        require(parts.scheme == 'https' and bool(parts.netloc) and bool(hostname)
+                and parts.username is None and parts.password is None,
+                'Reference URL must be https in '+entry_id)
+        require(url not in seen_urls, 'Duplicate reference URL in '+entry_id)
+        seen_urls.add(url)
+    return references
 
 
 class UniqueKeyLoader(yaml.SafeLoader):
@@ -123,7 +153,7 @@ def read_examples(source, catalog):
     last_phase = 0
     last_tech = ''
     for entry in entries:
-        require(isinstance(entry, dict) and set(entry) == {'phase','technique','technique_name','samples'},
+        require(isinstance(entry, dict) and set(entry) == {'phase','technique','technique_name','references','samples'},
                 'Invalid group record')
         phase = entry['phase']
         require(type(phase) is int and PHASE_MIN <= phase <= PHASE_MAX, 'Invalid phase')
@@ -139,9 +169,10 @@ def read_examples(source, catalog):
         require(isinstance(entry['technique_name'], str)
                 and entry['technique_name'] == en_name,
                 'technique_name mismatch for '+tid)
+        references = validate_references(entry['references'], tid)
         # 表示名と参照情報はカタログから解決し、technique_name は完全一致を検証する。
         heading = tid+' '+en_name
-        ref = {'id':tid,'en':en_name,'ja':ja_name}
+        ref = {'id':tid,'en':en_name,'ja':ja_name,'references':references}
         samples = entry['samples']
         require(isinstance(samples, list) and samples, 'Missing samples in '+tid)
         rows = []

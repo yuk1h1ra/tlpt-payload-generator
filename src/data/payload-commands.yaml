@@ -4,10 +4,12 @@
 # 収録: 18フェーズのうち見本あり15フェーズ（3〜17） / 121エントリ / 251見本
 # ビルド: python3 tools/package.py（dist/site/index.html を生成・検証）
 # 形式: YAML (PyYAML 6.0.1 の SafeLoader で参照・requirements.txt に記載)
+# 参考リンク: 各エントリに MITRE ATT&CK / Atomic Red Team / 公開資料（LOLBAS・HackTricks 等）の URL を 1〜4 件付与
 # 技法の表示名は attack-catalog.json の名称を優先し、ja名はカタログから ID で参照する。
 # technique_name は attack-catalog.json の Enterprise 英語名と完全一致させる（ビルドで検証）。
 # ラベル接頭辞: 【高リスク】重大な影響・検知対象、【要管理者】管理者権限前提、【非推奨】旧式・高検知、【ROE必須】事前承認必須、
 #   【要確認】環境・バージョン・ツール依存で未確認。フェーズ17 Impactは注記のみでコマンド例を載せない。
+
 
 
 
@@ -86,6 +88,9 @@ entries:
   - phase: 3
     technique: T1078.002
     technique_name: Domain Accounts
+    references:
+      - label: MITRE ATT&CK T1078.002
+        url: https://attack.mitre.org/techniques/T1078/002/
     samples:
       - type: cmd
         id: 03-01
@@ -98,6 +103,11 @@ entries:
   - phase: 3
     technique: T1078.003
     technique_name: Local Accounts
+    references:
+      - label: MITRE ATT&CK T1078.003
+        url: https://attack.mitre.org/techniques/T1078/003/
+      - label: Atomic Red Team T1078.003
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1078.003/T1078.003.md
     samples:
       - type: cmd
         id: 03-03
@@ -110,6 +120,11 @@ entries:
   - phase: 3
     technique: T1133
     technique_name: External Remote Services
+    references:
+      - label: MITRE ATT&CK T1133
+        url: https://attack.mitre.org/techniques/T1133/
+      - label: Atomic Red Team T1133
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1133/T1133.md
     samples:
       - type: cmd
         id: 03-05
@@ -122,6 +137,9 @@ entries:
   - phase: 3
     technique: T1189
     technique_name: Drive-by Compromise
+    references:
+      - label: MITRE ATT&CK T1189
+        url: https://attack.mitre.org/techniques/T1189/
     samples:
       - type: artifact
         id: 03-07
@@ -130,6 +148,9 @@ entries:
   - phase: 3
     technique: T1190
     technique_name: Exploit Public-Facing Application
+    references:
+      - label: MITRE ATT&CK T1190
+        url: https://attack.mitre.org/techniques/T1190/
     samples:
       - type: cmd
         id: 03-08
@@ -142,6 +163,11 @@ entries:
   - phase: 3
     technique: T1566.001
     technique_name: Spearphishing Attachment
+    references:
+      - label: MITRE ATT&CK T1566.001
+        url: https://attack.mitre.org/techniques/T1566/001/
+      - label: Atomic Red Team T1566.001
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1566.001/T1566.001.md
     samples:
       - type: artifact
         id: 03-10
@@ -170,6 +196,11 @@ entries:
   - phase: 3
     technique: T1566.002
     technique_name: Spearphishing Link
+    references:
+      - label: MITRE ATT&CK T1566.002
+        url: https://attack.mitre.org/techniques/T1566/002/
+      - label: Atomic Red Team T1566.002
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1566.002/T1566.002.md
     samples:
       - type: artifact
         id: 03-16
@@ -178,6 +209,11 @@ entries:
   - phase: 4
     technique: T1204.001
     technique_name: Malicious Link
+    references:
+      - label: MITRE ATT&CK T1204.001
+        url: https://attack.mitre.org/techniques/T1204/001/
+      - label: 'LOLBAS: rundll32.exe'
+        url: https://lolbas-project.github.io/lolbas/Binaries/Rundll32/
     samples:
       - type: cmd
         id: 04-01
@@ -190,6 +226,13 @@ entries:
   - phase: 4
     technique: T1204.002
     technique_name: Malicious File
+    references:
+      - label: MITRE ATT&CK T1204.002
+        url: https://attack.mitre.org/techniques/T1204/002/
+      - label: Atomic Red Team T1204.002
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1204.002/T1204.002.md
+      - label: 'LOLBAS: mshta.exe'
+        url: https://lolbas-project.github.io/lolbas/Binaries/Mshta/
     samples:
       - type: cmd
         id: 04-03
@@ -206,6 +249,9 @@ entries:
   - phase: 5
     technique: T1203
     technique_name: Exploitation for Client Execution
+    references:
+      - label: MITRE ATT&CK T1203
+        url: https://attack.mitre.org/techniques/T1203/
     samples:
       - type: note
         id: 05-01
@@ -218,6 +264,9 @@ entries:
   - phase: 5
     technique: T1210
     technique_name: Exploitation of Remote Services
+    references:
+      - label: MITRE ATT&CK T1210
+        url: https://attack.mitre.org/techniques/T1210/
     samples:
       - type: note
         id: 05-03
@@ -226,6 +275,13 @@ entries:
   - phase: 6
     technique: T1053.005
     technique_name: Scheduled Task
+    references:
+      - label: MITRE ATT&CK T1053.005
+        url: https://attack.mitre.org/techniques/T1053/005/
+      - label: Atomic Red Team T1053.005
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1053.005/T1053.005.md
+      - label: 'LOLBAS: schtasks.exe'
+        url: https://lolbas-project.github.io/lolbas/Binaries/Schtasks/
     samples:
       - type: cmd
         id: 06-01
@@ -250,6 +306,11 @@ entries:
   - phase: 6
     technique: T1098
     technique_name: Account Manipulation
+    references:
+      - label: MITRE ATT&CK T1098
+        url: https://attack.mitre.org/techniques/T1098/
+      - label: Atomic Red Team T1098
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1098/T1098.md
     samples:
       - type: cmd
         id: 06-06
@@ -258,6 +319,11 @@ entries:
   - phase: 6
     technique: T1136.001
     technique_name: Local Account
+    references:
+      - label: MITRE ATT&CK T1136.001
+        url: https://attack.mitre.org/techniques/T1136/001/
+      - label: Atomic Red Team T1136.001
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1136.001/T1136.001.md
     samples:
       - type: cmd
         id: 06-07
@@ -266,6 +332,11 @@ entries:
   - phase: 6
     technique: T1197
     technique_name: BITS Jobs
+    references:
+      - label: MITRE ATT&CK T1197
+        url: https://attack.mitre.org/techniques/T1197/
+      - label: Atomic Red Team T1197
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1197/T1197.md
     samples:
       - type: cmd
         id: 06-08
@@ -278,6 +349,11 @@ entries:
   - phase: 6
     technique: T1505.003
     technique_name: Web Shell
+    references:
+      - label: MITRE ATT&CK T1505.003
+        url: https://attack.mitre.org/techniques/T1505/003/
+      - label: Atomic Red Team T1505.003
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1505.003/T1505.003.md
     samples:
       - type: note
         id: 06-10
@@ -290,6 +366,11 @@ entries:
   - phase: 6
     technique: T1543.003
     technique_name: Windows Service
+    references:
+      - label: MITRE ATT&CK T1543.003
+        url: https://attack.mitre.org/techniques/T1543/003/
+      - label: Atomic Red Team T1543.003
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1543.003/T1543.003.md
     samples:
       - type: cmd
         id: 06-12
@@ -306,6 +387,11 @@ entries:
   - phase: 6
     technique: T1546.003
     technique_name: Windows Management Instrumentation Event Subscription
+    references:
+      - label: MITRE ATT&CK T1546.003
+        url: https://attack.mitre.org/techniques/T1546/003/
+      - label: Atomic Red Team T1546.003
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1546.003/T1546.003.md
     samples:
       - type: note
         id: 06-15
@@ -322,6 +408,11 @@ entries:
   - phase: 6
     technique: T1546.008
     technique_name: Accessibility Features
+    references:
+      - label: MITRE ATT&CK T1546.008
+        url: https://attack.mitre.org/techniques/T1546/008/
+      - label: Atomic Red Team T1546.008
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1546.008/T1546.008.md
     samples:
       - type: note
         id: 06-16
@@ -334,6 +425,11 @@ entries:
   - phase: 6
     technique: T1546.012
     technique_name: Image File Execution Options Injection
+    references:
+      - label: MITRE ATT&CK T1546.012
+        url: https://attack.mitre.org/techniques/T1546/012/
+      - label: Atomic Red Team T1546.012
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1546.012/T1546.012.md
     samples:
       - type: cmd
         id: 06-18
@@ -342,6 +438,11 @@ entries:
   - phase: 6
     technique: T1546.013
     technique_name: PowerShell Profile
+    references:
+      - label: MITRE ATT&CK T1546.013
+        url: https://attack.mitre.org/techniques/T1546/013/
+      - label: Atomic Red Team T1546.013
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1546.013/T1546.013.md
     samples:
       - type: cmd
         id: 06-19
@@ -354,6 +455,11 @@ entries:
   - phase: 6
     technique: T1546.015
     technique_name: Component Object Model Hijacking
+    references:
+      - label: MITRE ATT&CK T1546.015
+        url: https://attack.mitre.org/techniques/T1546/015/
+      - label: Atomic Red Team T1546.015
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1546.015/T1546.015.md
     samples:
       - type: cmd
         id: 06-21
@@ -366,6 +472,11 @@ entries:
   - phase: 6
     technique: T1547.001
     technique_name: Registry Run Keys / Startup Folder
+    references:
+      - label: MITRE ATT&CK T1547.001
+        url: https://attack.mitre.org/techniques/T1547/001/
+      - label: Atomic Red Team T1547.001
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1547.001/T1547.001.md
     samples:
       - type: cmd
         id: 06-23
@@ -386,6 +497,11 @@ entries:
   - phase: 6
     technique: T1547.009
     technique_name: Shortcut Modification
+    references:
+      - label: MITRE ATT&CK T1547.009
+        url: https://attack.mitre.org/techniques/T1547/009/
+      - label: Atomic Red Team T1547.009
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1547.009/T1547.009.md
     samples:
       - type: note
         id: 06-27
@@ -394,6 +510,11 @@ entries:
   - phase: 7
     technique: T1027
     technique_name: Obfuscated Files or Information
+    references:
+      - label: MITRE ATT&CK T1027
+        url: https://attack.mitre.org/techniques/T1027/
+      - label: Atomic Red Team T1027
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1027/T1027.md
     samples:
       - type: cmd
         id: 07-01
@@ -410,6 +531,11 @@ entries:
   - phase: 7
     technique: T1036
     technique_name: Masquerading
+    references:
+      - label: MITRE ATT&CK T1036
+        url: https://attack.mitre.org/techniques/T1036/
+      - label: Atomic Red Team T1036
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1036/T1036.md
     samples:
       - type: cmd
         id: 07-04
@@ -430,6 +556,13 @@ entries:
   - phase: 7
     technique: T1140
     technique_name: Deobfuscate/Decode Files or Information
+    references:
+      - label: MITRE ATT&CK T1140
+        url: https://attack.mitre.org/techniques/T1140/
+      - label: Atomic Red Team T1140
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1140/T1140.md
+      - label: 'LOLBAS: certutil.exe'
+        url: https://lolbas-project.github.io/lolbas/Binaries/Certutil/
     samples:
       - type: cmd
         id: 07-08
@@ -442,6 +575,9 @@ entries:
   - phase: 7
     technique: T1497
     technique_name: Virtualization/Sandbox Evasion
+    references:
+      - label: MITRE ATT&CK T1497
+        url: https://attack.mitre.org/techniques/T1497/
     samples:
       - type: cmd
         id: 07-10
@@ -454,6 +590,11 @@ entries:
   - phase: 7
     technique: T1564
     technique_name: Hide Artifacts
+    references:
+      - label: MITRE ATT&CK T1564
+        url: https://attack.mitre.org/techniques/T1564/
+      - label: Atomic Red Team T1564
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1564/T1564.md
     samples:
       - type: cmd
         id: 07-12
@@ -466,6 +607,11 @@ entries:
   - phase: 7
     technique: T1564.004
     technique_name: NTFS File Attributes
+    references:
+      - label: MITRE ATT&CK T1564.004
+        url: https://attack.mitre.org/techniques/T1564/004/
+      - label: Atomic Red Team T1564.004
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1564.004/T1564.004.md
     samples:
       - type: cmd
         id: 07-14
@@ -482,6 +628,9 @@ entries:
   - phase: 7
     technique: T1574.007
     technique_name: Path Interception by PATH Environment Variable
+    references:
+      - label: MITRE ATT&CK T1574.007
+        url: https://attack.mitre.org/techniques/T1574/007/
     samples:
       - type: cmd
         id: 07-17
@@ -494,6 +643,11 @@ entries:
   - phase: 8
     technique: T1071.001
     technique_name: Web Protocols
+    references:
+      - label: MITRE ATT&CK T1071.001
+        url: https://attack.mitre.org/techniques/T1071/001/
+      - label: Atomic Red Team T1071.001
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1071.001/T1071.001.md
     samples:
       - type: artifact
         id: 08-01
@@ -502,6 +656,11 @@ entries:
   - phase: 8
     technique: T1071.004
     technique_name: DNS
+    references:
+      - label: MITRE ATT&CK T1071.004
+        url: https://attack.mitre.org/techniques/T1071/004/
+      - label: Atomic Red Team T1071.004
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1071.004/T1071.004.md
     samples:
       - type: cmd
         id: 08-02
@@ -514,6 +673,11 @@ entries:
   - phase: 8
     technique: T1095
     technique_name: Non-Application Layer Protocol
+    references:
+      - label: MITRE ATT&CK T1095
+        url: https://attack.mitre.org/techniques/T1095/
+      - label: Atomic Red Team T1095
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1095/T1095.md
     samples:
       - type: cmd
         id: 08-04
@@ -526,6 +690,9 @@ entries:
   - phase: 8
     technique: T1102
     technique_name: Web Service
+    references:
+      - label: MITRE ATT&CK T1102
+        url: https://attack.mitre.org/techniques/T1102/
     samples:
       - type: cmd
         id: 08-06
@@ -538,6 +705,15 @@ entries:
   - phase: 8
     technique: T1105
     technique_name: Ingress Tool Transfer
+    references:
+      - label: MITRE ATT&CK T1105
+        url: https://attack.mitre.org/techniques/T1105/
+      - label: Atomic Red Team T1105
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1105/T1105.md
+      - label: 'LOLBAS: certutil.exe'
+        url: https://lolbas-project.github.io/lolbas/Binaries/Certutil/
+      - label: 'LOLBAS: bitsadmin.exe'
+        url: https://lolbas-project.github.io/lolbas/Binaries/Bitsadmin/
     samples:
       - type: cmd
         id: 08-08
@@ -570,6 +746,9 @@ entries:
   - phase: 8
     technique: T1132
     technique_name: Data Encoding
+    references:
+      - label: MITRE ATT&CK T1132
+        url: https://attack.mitre.org/techniques/T1132/
     samples:
       - type: artifact
         id: 08-15
@@ -578,6 +757,11 @@ entries:
   - phase: 8
     technique: T1219
     technique_name: Remote Access Tools
+    references:
+      - label: MITRE ATT&CK T1219
+        url: https://attack.mitre.org/techniques/T1219/
+      - label: Atomic Red Team T1219
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1219/T1219.md
     samples:
       - type: note
         id: 08-16
@@ -590,6 +774,11 @@ entries:
   - phase: 8
     technique: T1571
     technique_name: Non-Standard Port
+    references:
+      - label: MITRE ATT&CK T1571
+        url: https://attack.mitre.org/techniques/T1571/
+      - label: Atomic Red Team T1571
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1571/T1571.md
     samples:
       - type: artifact
         id: 08-18
@@ -598,6 +787,11 @@ entries:
   - phase: 8
     technique: T1573
     technique_name: Encrypted Channel
+    references:
+      - label: MITRE ATT&CK T1573
+        url: https://attack.mitre.org/techniques/T1573/
+      - label: Atomic Red Team T1573
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1573/T1573.md
     samples:
       - type: artifact
         id: 08-19
@@ -606,6 +800,9 @@ entries:
   - phase: 9
     technique: T1090
     technique_name: Proxy
+    references:
+      - label: MITRE ATT&CK T1090
+        url: https://attack.mitre.org/techniques/T1090/
     samples:
       - type: artifact
         id: 09-01
@@ -626,6 +823,11 @@ entries:
   - phase: 9
     technique: T1572
     technique_name: Protocol Tunneling
+    references:
+      - label: MITRE ATT&CK T1572
+        url: https://attack.mitre.org/techniques/T1572/
+      - label: Atomic Red Team T1572
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1572/T1572.md
     samples:
       - type: cmd
         id: 09-05
@@ -642,6 +844,11 @@ entries:
   - phase: 10
     technique: T1012
     technique_name: Query Registry
+    references:
+      - label: MITRE ATT&CK T1012
+        url: https://attack.mitre.org/techniques/T1012/
+      - label: Atomic Red Team T1012
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1012/T1012.md
     samples:
       - type: cmd
         id: 10-01
@@ -650,6 +857,11 @@ entries:
   - phase: 10
     technique: T1016
     technique_name: System Network Configuration Discovery
+    references:
+      - label: MITRE ATT&CK T1016
+        url: https://attack.mitre.org/techniques/T1016/
+      - label: Atomic Red Team T1016
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1016/T1016.md
     samples:
       - type: cmd
         id: 10-02
@@ -662,6 +874,11 @@ entries:
   - phase: 10
     technique: T1018
     technique_name: Remote System Discovery
+    references:
+      - label: MITRE ATT&CK T1018
+        url: https://attack.mitre.org/techniques/T1018/
+      - label: Atomic Red Team T1018
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1018/T1018.md
     samples:
       - type: cmd
         id: 10-04
@@ -674,6 +891,11 @@ entries:
   - phase: 10
     technique: T1033
     technique_name: System Owner/User Discovery
+    references:
+      - label: MITRE ATT&CK T1033
+        url: https://attack.mitre.org/techniques/T1033/
+      - label: Atomic Red Team T1033
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1033/T1033.md
     samples:
       - type: cmd
         id: 10-06
@@ -686,6 +908,11 @@ entries:
   - phase: 10
     technique: T1046
     technique_name: Network Service Discovery
+    references:
+      - label: MITRE ATT&CK T1046
+        url: https://attack.mitre.org/techniques/T1046/
+      - label: Atomic Red Team T1046
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1046/T1046.md
     samples:
       - type: cmd
         id: 10-08
@@ -698,6 +925,11 @@ entries:
   - phase: 10
     technique: T1049
     technique_name: System Network Connections Discovery
+    references:
+      - label: MITRE ATT&CK T1049
+        url: https://attack.mitre.org/techniques/T1049/
+      - label: Atomic Red Team T1049
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1049/T1049.md
     samples:
       - type: cmd
         id: 10-10
@@ -714,6 +946,11 @@ entries:
   - phase: 10
     technique: T1057
     technique_name: Process Discovery
+    references:
+      - label: MITRE ATT&CK T1057
+        url: https://attack.mitre.org/techniques/T1057/
+      - label: Atomic Red Team T1057
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1057/T1057.md
     samples:
       - type: cmd
         id: 10-13
@@ -726,6 +963,13 @@ entries:
   - phase: 10
     technique: T1069.002
     technique_name: Domain Groups
+    references:
+      - label: MITRE ATT&CK T1069.002
+        url: https://attack.mitre.org/techniques/T1069/002/
+      - label: Atomic Red Team T1069.002
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1069.002/T1069.002.md
+      - label: 'HackTricks: Pentesting LDAP'
+        url: https://book.hacktricks.wiki/en/network-services-pentesting/pentesting-ldap.html
     samples:
       - type: cmd
         id: 10-15
@@ -738,6 +982,11 @@ entries:
   - phase: 10
     technique: T1082
     technique_name: System Information Discovery
+    references:
+      - label: MITRE ATT&CK T1082
+        url: https://attack.mitre.org/techniques/T1082/
+      - label: Atomic Red Team T1082
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1082/T1082.md
     samples:
       - type: cmd
         id: 10-17
@@ -758,6 +1007,11 @@ entries:
   - phase: 10
     technique: T1083
     technique_name: File and Directory Discovery
+    references:
+      - label: MITRE ATT&CK T1083
+        url: https://attack.mitre.org/techniques/T1083/
+      - label: Atomic Red Team T1083
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1083/T1083.md
     samples:
       - type: cmd
         id: 10-21
@@ -770,6 +1024,9 @@ entries:
   - phase: 10
     technique: T1087
     technique_name: Account Discovery
+    references:
+      - label: MITRE ATT&CK T1087
+        url: https://attack.mitre.org/techniques/T1087/
     samples:
       - type: cmd
         id: 10-23
@@ -786,6 +1043,11 @@ entries:
   - phase: 10
     technique: T1087.002
     technique_name: Domain Account
+    references:
+      - label: MITRE ATT&CK T1087.002
+        url: https://attack.mitre.org/techniques/T1087/002/
+      - label: Atomic Red Team T1087.002
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1087.002/T1087.002.md
     samples:
       - type: cmd
         id: 10-26
@@ -798,6 +1060,11 @@ entries:
   - phase: 10
     technique: T1124
     technique_name: System Time Discovery
+    references:
+      - label: MITRE ATT&CK T1124
+        url: https://attack.mitre.org/techniques/T1124/
+      - label: Atomic Red Team T1124
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1124/T1124.md
     samples:
       - type: cmd
         id: 10-28
@@ -806,6 +1073,11 @@ entries:
   - phase: 10
     technique: T1135
     technique_name: Network Share Discovery
+    references:
+      - label: MITRE ATT&CK T1135
+        url: https://attack.mitre.org/techniques/T1135/
+      - label: Atomic Red Team T1135
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1135/T1135.md
     samples:
       - type: cmd
         id: 10-29
@@ -818,6 +1090,11 @@ entries:
   - phase: 10
     technique: T1201
     technique_name: Password Policy Discovery
+    references:
+      - label: MITRE ATT&CK T1201
+        url: https://attack.mitre.org/techniques/T1201/
+      - label: Atomic Red Team T1201
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1201/T1201.md
     samples:
       - type: cmd
         id: 10-31
@@ -834,6 +1111,11 @@ entries:
   - phase: 10
     technique: T1217
     technique_name: Browser Information Discovery
+    references:
+      - label: MITRE ATT&CK T1217
+        url: https://attack.mitre.org/techniques/T1217/
+      - label: Atomic Red Team T1217
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1217/T1217.md
     samples:
       - type: cmd
         id: 10-34
@@ -850,6 +1132,11 @@ entries:
   - phase: 10
     technique: T1482
     technique_name: Domain Trust Discovery
+    references:
+      - label: MITRE ATT&CK T1482
+        url: https://attack.mitre.org/techniques/T1482/
+      - label: Atomic Red Team T1482
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1482/T1482.md
     samples:
       - type: cmd
         id: 10-37
@@ -862,6 +1149,11 @@ entries:
   - phase: 10
     technique: T1518.001
     technique_name: Security Software Discovery
+    references:
+      - label: MITRE ATT&CK T1518.001
+        url: https://attack.mitre.org/techniques/T1518/001/
+      - label: Atomic Red Team T1518.001
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1518.001/T1518.001.md
     samples:
       - type: cmd
         id: 10-39
@@ -882,6 +1174,11 @@ entries:
   - phase: 10
     technique: T1615
     technique_name: Group Policy Discovery
+    references:
+      - label: MITRE ATT&CK T1615
+        url: https://attack.mitre.org/techniques/T1615/
+      - label: Atomic Red Team T1615
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1615/T1615.md
     samples:
       - type: cmd
         id: 10-43
@@ -894,6 +1191,11 @@ entries:
   - phase: 10
     technique: T1654
     technique_name: Log Enumeration
+    references:
+      - label: MITRE ATT&CK T1654
+        url: https://attack.mitre.org/techniques/T1654/
+      - label: Atomic Red Team T1654
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1654/T1654.md
     samples:
       - type: cmd
         id: 10-45
@@ -906,6 +1208,13 @@ entries:
   - phase: 11
     technique: T1068
     technique_name: Exploitation for Privilege Escalation
+    references:
+      - label: MITRE ATT&CK T1068
+        url: https://attack.mitre.org/techniques/T1068/
+      - label: Atomic Red Team T1068
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1068/T1068.md
+      - label: 'HackTricks: Windows Local Privilege Escalation'
+        url: https://book.hacktricks.wiki/en/windows-hardening/windows-local-privilege-escalation/index.html
     samples:
       - type: note
         id: 11-01
@@ -914,6 +1223,13 @@ entries:
   - phase: 11
     technique: T1134
     technique_name: Access Token Manipulation
+    references:
+      - label: MITRE ATT&CK T1134
+        url: https://attack.mitre.org/techniques/T1134/
+      - label: 'HackTricks: Abusing Tokens'
+        url: https://book.hacktricks.wiki/en/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.html
+      - label: 'ired.team: Primary Access Token Manipulation'
+        url: https://www.ired.team/offensive-security/privilege-escalation/t1134-access-token-manipulation
     samples:
       - type: cmd
         id: 11-02
@@ -926,6 +1242,15 @@ entries:
   - phase: 11
     technique: T1548.002
     technique_name: Bypass User Account Control
+    references:
+      - label: MITRE ATT&CK T1548.002
+        url: https://attack.mitre.org/techniques/T1548/002/
+      - label: Atomic Red Team T1548.002
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1548.002/T1548.002.md
+      - label: 'HackTricks: UAC User Account Control'
+        url: https://book.hacktricks.wiki/en/windows-hardening/authentication-credentials-uac-and-efs/uac-user-account-control.html
+      - label: 'PayloadsAllTheThings: Windows Privilege Escalation'
+        url: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md
     samples:
       - type: note
         id: 11-04
@@ -966,6 +1291,13 @@ entries:
   - phase: 11
     technique: T1574.001
     technique_name: DLL
+    references:
+      - label: MITRE ATT&CK T1574.001
+        url: https://attack.mitre.org/techniques/T1574/001/
+      - label: Atomic Red Team T1574.001
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1574.001/T1574.001.md
+      - label: 'PayloadsAllTheThings: Windows Privilege Escalation'
+        url: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md
     samples:
       - type: cmd
         id: 11-07
@@ -978,6 +1310,13 @@ entries:
   - phase: 11
     technique: T1574.008
     technique_name: Path Interception by Search Order Hijacking
+    references:
+      - label: MITRE ATT&CK T1574.008
+        url: https://attack.mitre.org/techniques/T1574/008/
+      - label: Atomic Red Team T1574.008
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1574.008/T1574.008.md
+      - label: 'PayloadsAllTheThings: Windows Privilege Escalation'
+        url: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md
     samples:
       - type: cmd
         id: 11-09
@@ -990,6 +1329,13 @@ entries:
   - phase: 11
     technique: T1574.009
     technique_name: Path Interception by Unquoted Path
+    references:
+      - label: MITRE ATT&CK T1574.009
+        url: https://attack.mitre.org/techniques/T1574/009/
+      - label: Atomic Red Team T1574.009
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1574.009/T1574.009.md
+      - label: 'PayloadsAllTheThings: Windows Privilege Escalation'
+        url: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md
     samples:
       - type: cmd
         id: 11-11
@@ -1006,6 +1352,11 @@ entries:
   - phase: 11
     technique: T1574.010
     technique_name: Services File Permissions Weakness
+    references:
+      - label: MITRE ATT&CK T1574.010
+        url: https://attack.mitre.org/techniques/T1574/010/
+      - label: 'PayloadsAllTheThings: Windows Privilege Escalation'
+        url: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md
     samples:
       - type: cmd
         id: 11-14
@@ -1018,6 +1369,13 @@ entries:
   - phase: 11
     technique: T1574.011
     technique_name: Services Registry Permissions Weakness
+    references:
+      - label: MITRE ATT&CK T1574.011
+        url: https://attack.mitre.org/techniques/T1574/011/
+      - label: Atomic Red Team T1574.011
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1574.011/T1574.011.md
+      - label: 'PayloadsAllTheThings: Windows Privilege Escalation'
+        url: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md
     samples:
       - type: cmd
         id: 11-16
@@ -1034,6 +1392,11 @@ entries:
   - phase: 12
     technique: T1055
     technique_name: Process Injection
+    references:
+      - label: MITRE ATT&CK T1055
+        url: https://attack.mitre.org/techniques/T1055/
+      - label: Atomic Red Team T1055
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1055/T1055.md
     samples:
       - type: note
         id: 12-01
@@ -1042,6 +1405,15 @@ entries:
   - phase: 12
     technique: T1059.001
     technique_name: PowerShell
+    references:
+      - label: MITRE ATT&CK T1059.001
+        url: https://attack.mitre.org/techniques/T1059/001/
+      - label: Atomic Red Team T1059.001
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1059.001/T1059.001.md
+      - label: 'HackTricks: Basic PowerShell for Pentesters'
+        url: https://book.hacktricks.wiki/en/windows-hardening/basic-powershell-for-pentesters/index.html
+      - label: 'PayloadsAllTheThings: AMSI Bypass'
+        url: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20AMSI%20Bypass.md
     samples:
       - type: cmd
         id: 12-02
@@ -1058,6 +1430,11 @@ entries:
   - phase: 12
     technique: T1059.003
     technique_name: Windows Command Shell
+    references:
+      - label: MITRE ATT&CK T1059.003
+        url: https://attack.mitre.org/techniques/T1059/003/
+      - label: Atomic Red Team T1059.003
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1059.003/T1059.003.md
     samples:
       - type: cmd
         id: 12-05
@@ -1078,6 +1455,13 @@ entries:
   - phase: 12
     technique: T1127.001
     technique_name: MSBuild
+    references:
+      - label: MITRE ATT&CK T1127.001
+        url: https://attack.mitre.org/techniques/T1127/001/
+      - label: Atomic Red Team T1127.001
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1127.001/T1127.001.md
+      - label: 'LOLBAS: MSBuild.exe'
+        url: https://lolbas-project.github.io/lolbas/Binaries/Msbuild/
     samples:
       - type: cmd
         id: 12-09
@@ -1086,6 +1470,13 @@ entries:
   - phase: 12
     technique: T1202
     technique_name: Indirect Command Execution
+    references:
+      - label: MITRE ATT&CK T1202
+        url: https://attack.mitre.org/techniques/T1202/
+      - label: Atomic Red Team T1202
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1202/T1202.md
+      - label: 'LOLBAS: forfiles.exe'
+        url: https://lolbas-project.github.io/lolbas/Binaries/Forfiles/
     samples:
       - type: cmd
         id: 12-10
@@ -1094,6 +1485,13 @@ entries:
   - phase: 12
     technique: T1218.004
     technique_name: InstallUtil
+    references:
+      - label: MITRE ATT&CK T1218.004
+        url: https://attack.mitre.org/techniques/T1218/004/
+      - label: Atomic Red Team T1218.004
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1218.004/T1218.004.md
+      - label: 'LOLBAS: InstallUtil.exe'
+        url: https://lolbas-project.github.io/lolbas/Binaries/Installutil/
     samples:
       - type: cmd
         id: 12-11
@@ -1102,6 +1500,13 @@ entries:
   - phase: 12
     technique: T1218.005
     technique_name: Mshta
+    references:
+      - label: MITRE ATT&CK T1218.005
+        url: https://attack.mitre.org/techniques/T1218/005/
+      - label: Atomic Red Team T1218.005
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1218.005/T1218.005.md
+      - label: 'LOLBAS: mshta.exe'
+        url: https://lolbas-project.github.io/lolbas/Binaries/Mshta/
     samples:
       - type: cmd
         id: 12-12
@@ -1110,6 +1515,13 @@ entries:
   - phase: 12
     technique: T1218.007
     technique_name: Msiexec
+    references:
+      - label: MITRE ATT&CK T1218.007
+        url: https://attack.mitre.org/techniques/T1218/007/
+      - label: Atomic Red Team T1218.007
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1218.007/T1218.007.md
+      - label: 'LOLBAS: msiexec.exe'
+        url: https://lolbas-project.github.io/lolbas/Binaries/Msiexec/
     samples:
       - type: cmd
         id: 12-13
@@ -1118,6 +1530,13 @@ entries:
   - phase: 12
     technique: T1218.010
     technique_name: Regsvr32
+    references:
+      - label: MITRE ATT&CK T1218.010
+        url: https://attack.mitre.org/techniques/T1218/010/
+      - label: Atomic Red Team T1218.010
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1218.010/T1218.010.md
+      - label: 'LOLBAS: regsvr32.exe'
+        url: https://lolbas-project.github.io/lolbas/Binaries/Regsvr32/
     samples:
       - type: cmd
         id: 12-14
@@ -1126,6 +1545,13 @@ entries:
   - phase: 12
     technique: T1218.011
     technique_name: Rundll32
+    references:
+      - label: MITRE ATT&CK T1218.011
+        url: https://attack.mitre.org/techniques/T1218/011/
+      - label: Atomic Red Team T1218.011
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1218.011/T1218.011.md
+      - label: 'LOLBAS: rundll32.exe'
+        url: https://lolbas-project.github.io/lolbas/Binaries/Rundll32/
     samples:
       - type: cmd
         id: 12-15
@@ -1134,6 +1560,11 @@ entries:
   - phase: 13
     technique: T1003.001
     technique_name: LSASS Memory
+    references:
+      - label: MITRE ATT&CK T1003.001
+        url: https://attack.mitre.org/techniques/T1003/001/
+      - label: Atomic Red Team T1003.001
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1003.001/T1003.001.md
     samples:
       - type: cmd
         id: 13-01
@@ -1150,6 +1581,13 @@ entries:
   - phase: 13
     technique: T1003.002
     technique_name: Security Account Manager
+    references:
+      - label: MITRE ATT&CK T1003.002
+        url: https://attack.mitre.org/techniques/T1003/002/
+      - label: Atomic Red Team T1003.002
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1003.002/T1003.002.md
+      - label: 'The Hacker Recipes: SAM & LSA secrets'
+        url: https://www.thehacker.recipes/ad/movement/credentials/dumping/sam-and-lsa-secrets
     samples:
       - type: cmd
         id: 13-04
@@ -1162,6 +1600,13 @@ entries:
   - phase: 13
     technique: T1003.003
     technique_name: NTDS
+    references:
+      - label: MITRE ATT&CK T1003.003
+        url: https://attack.mitre.org/techniques/T1003/003/
+      - label: Atomic Red Team T1003.003
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1003.003/T1003.003.md
+      - label: 'The Hacker Recipes: NTDS secrets'
+        url: https://www.thehacker.recipes/ad/movement/credentials/dumping/ntds
     samples:
       - type: note
         id: 13-06
@@ -1182,6 +1627,13 @@ entries:
   - phase: 13
     technique: T1003.004
     technique_name: LSA Secrets
+    references:
+      - label: MITRE ATT&CK T1003.004
+        url: https://attack.mitre.org/techniques/T1003/004/
+      - label: Atomic Red Team T1003.004
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1003.004/T1003.004.md
+      - label: 'The Hacker Recipes: SAM & LSA secrets'
+        url: https://www.thehacker.recipes/ad/movement/credentials/dumping/sam-and-lsa-secrets
     samples:
       - type: cmd
         id: 13-07
@@ -1194,6 +1646,11 @@ entries:
   - phase: 13
     technique: T1003.005
     technique_name: Cached Domain Credentials
+    references:
+      - label: MITRE ATT&CK T1003.005
+        url: https://attack.mitre.org/techniques/T1003/005/
+      - label: Atomic Red Team T1003.005
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1003.005/T1003.005.md
     samples:
       - type: note
         id: 13-09
@@ -1202,6 +1659,15 @@ entries:
   - phase: 13
     technique: T1003.006
     technique_name: DCSync
+    references:
+      - label: MITRE ATT&CK T1003.006
+        url: https://attack.mitre.org/techniques/T1003/006/
+      - label: Atomic Red Team T1003.006
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1003.006/T1003.006.md
+      - label: 'HackTricks: DCSync'
+        url: https://book.hacktricks.wiki/en/windows-hardening/active-directory-methodology/dcsync.html
+      - label: 'The Hacker Recipes: DCSync'
+        url: https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync
     samples:
       - type: cmd
         id: 13-10
@@ -1214,6 +1680,11 @@ entries:
   - phase: 13
     technique: T1552.001
     technique_name: Credentials In Files
+    references:
+      - label: MITRE ATT&CK T1552.001
+        url: https://attack.mitre.org/techniques/T1552/001/
+      - label: Atomic Red Team T1552.001
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1552.001/T1552.001.md
     samples:
       - type: cmd
         id: 13-12
@@ -1226,6 +1697,11 @@ entries:
   - phase: 13
     technique: T1552.002
     technique_name: Credentials in Registry
+    references:
+      - label: MITRE ATT&CK T1552.002
+        url: https://attack.mitre.org/techniques/T1552/002/
+      - label: Atomic Red Team T1552.002
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1552.002/T1552.002.md
     samples:
       - type: cmd
         id: 13-14
@@ -1238,6 +1714,11 @@ entries:
   - phase: 13
     technique: T1552.006
     technique_name: Group Policy Preferences
+    references:
+      - label: MITRE ATT&CK T1552.006
+        url: https://attack.mitre.org/techniques/T1552/006/
+      - label: Atomic Red Team T1552.006
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1552.006/T1552.006.md
     samples:
       - type: cmd
         id: 13-16
@@ -1250,6 +1731,13 @@ entries:
   - phase: 13
     technique: T1555.003
     technique_name: Credentials from Web Browsers
+    references:
+      - label: MITRE ATT&CK T1555.003
+        url: https://attack.mitre.org/techniques/T1555/003/
+      - label: Atomic Red Team T1555.003
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1555.003/T1555.003.md
+      - label: 'The Hacker Recipes: Web browsers'
+        url: https://www.thehacker.recipes/ad/movement/credentials/dumping/web-browsers
     samples:
       - type: note
         id: 13-18
@@ -1262,6 +1750,13 @@ entries:
   - phase: 13
     technique: T1555.004
     technique_name: Windows Credential Manager
+    references:
+      - label: MITRE ATT&CK T1555.004
+        url: https://attack.mitre.org/techniques/T1555/004/
+      - label: Atomic Red Team T1555.004
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1555.004/T1555.004.md
+      - label: 'The Hacker Recipes: Windows Credential Manager'
+        url: https://www.thehacker.recipes/ad/movement/credentials/dumping/windows-credential-manager
     samples:
       - type: cmd
         id: 13-20
@@ -1270,6 +1765,11 @@ entries:
   - phase: 13
     technique: T1558.001
     technique_name: Golden Ticket
+    references:
+      - label: MITRE ATT&CK T1558.001
+        url: https://attack.mitre.org/techniques/T1558/001/
+      - label: Atomic Red Team T1558.001
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1558.001/T1558.001.md
     samples:
       - type: cmd
         id: 13-21
@@ -1278,6 +1778,11 @@ entries:
   - phase: 13
     technique: T1558.002
     technique_name: Silver Ticket
+    references:
+      - label: MITRE ATT&CK T1558.002
+        url: https://attack.mitre.org/techniques/T1558/002/
+      - label: Atomic Red Team T1558.002
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1558.002/T1558.002.md
     samples:
       - type: cmd
         id: 13-22
@@ -1286,6 +1791,15 @@ entries:
   - phase: 13
     technique: T1558.003
     technique_name: Kerberoasting
+    references:
+      - label: MITRE ATT&CK T1558.003
+        url: https://attack.mitre.org/techniques/T1558/003/
+      - label: Atomic Red Team T1558.003
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1558.003/T1558.003.md
+      - label: 'HackTricks: Kerberoast'
+        url: https://book.hacktricks.wiki/en/windows-hardening/active-directory-methodology/kerberoast.html
+      - label: 'The Hacker Recipes: Kerberoast'
+        url: https://www.thehacker.recipes/ad/movement/kerberos/kerberoast
     samples:
       - type: cmd
         id: 13-23
@@ -1302,6 +1816,15 @@ entries:
   - phase: 13
     technique: T1558.004
     technique_name: AS-REP Roasting
+    references:
+      - label: MITRE ATT&CK T1558.004
+        url: https://attack.mitre.org/techniques/T1558/004/
+      - label: Atomic Red Team T1558.004
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1558.004/T1558.004.md
+      - label: 'HackTricks: ASREPRoast'
+        url: https://book.hacktricks.wiki/en/windows-hardening/active-directory-methodology/asreproast.html
+      - label: 'The Hacker Recipes: ASREProast'
+        url: https://www.thehacker.recipes/ad/movement/kerberos/asreproast
     samples:
       - type: cmd
         id: 13-26
@@ -1318,6 +1841,13 @@ entries:
   - phase: 14
     technique: T1021.001
     technique_name: Remote Desktop Protocol
+    references:
+      - label: MITRE ATT&CK T1021.001
+        url: https://attack.mitre.org/techniques/T1021/001/
+      - label: Atomic Red Team T1021.001
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1021.001/T1021.001.md
+      - label: 'HackTricks: Pentesting RDP'
+        url: https://book.hacktricks.wiki/en/network-services-pentesting/pentesting-rdp.html
     samples:
       - type: cmd
         id: 14-01
@@ -1330,6 +1860,11 @@ entries:
   - phase: 14
     technique: T1021.002
     technique_name: SMB/Windows Admin Shares
+    references:
+      - label: MITRE ATT&CK T1021.002
+        url: https://attack.mitre.org/techniques/T1021/002/
+      - label: Atomic Red Team T1021.002
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1021.002/T1021.002.md
     samples:
       - type: cmd
         id: 14-03
@@ -1346,6 +1881,11 @@ entries:
   - phase: 14
     technique: T1021.003
     technique_name: Distributed Component Object Model
+    references:
+      - label: MITRE ATT&CK T1021.003
+        url: https://attack.mitre.org/techniques/T1021/003/
+      - label: Atomic Red Team T1021.003
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1021.003/T1021.003.md
     samples:
       - type: note
         id: 14-06
@@ -1358,6 +1898,13 @@ entries:
   - phase: 14
     technique: T1021.004
     technique_name: SSH
+    references:
+      - label: MITRE ATT&CK T1021.004
+        url: https://attack.mitre.org/techniques/T1021/004/
+      - label: Atomic Red Team T1021.004
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1021.004/T1021.004.md
+      - label: 'HackTricks: Pentesting SSH'
+        url: https://book.hacktricks.wiki/en/network-services-pentesting/pentesting-ssh.html
     samples:
       - type: cmd
         id: 14-08
@@ -1370,6 +1917,11 @@ entries:
   - phase: 14
     technique: T1021.006
     technique_name: Windows Remote Management
+    references:
+      - label: MITRE ATT&CK T1021.006
+        url: https://attack.mitre.org/techniques/T1021/006/
+      - label: Atomic Red Team T1021.006
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1021.006/T1021.006.md
     samples:
       - type: cmd
         id: 14-10
@@ -1396,6 +1948,11 @@ entries:
   - phase: 14
     technique: T1047
     technique_name: Windows Management Instrumentation
+    references:
+      - label: MITRE ATT&CK T1047
+        url: https://attack.mitre.org/techniques/T1047/
+      - label: Atomic Red Team T1047
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1047/T1047.md
     samples:
       - type: cmd
         id: 14-14
@@ -1412,6 +1969,11 @@ entries:
   - phase: 14
     technique: T1550.002
     technique_name: Pass the Hash
+    references:
+      - label: MITRE ATT&CK T1550.002
+        url: https://attack.mitre.org/techniques/T1550/002/
+      - label: Atomic Red Team T1550.002
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1550.002/T1550.002.md
     samples:
       - type: note
         id: 14-17
@@ -1426,6 +1988,11 @@ entries:
   - phase: 14
     technique: T1550.003
     technique_name: Pass the Ticket
+    references:
+      - label: MITRE ATT&CK T1550.003
+        url: https://attack.mitre.org/techniques/T1550/003/
+      - label: Atomic Red Team T1550.003
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1550.003/T1550.003.md
     samples:
       - type: cmd
         id: 14-18
@@ -1438,6 +2005,11 @@ entries:
   - phase: 14
     technique: T1569.002
     technique_name: Service Execution
+    references:
+      - label: MITRE ATT&CK T1569.002
+        url: https://attack.mitre.org/techniques/T1569/002/
+      - label: Atomic Red Team T1569.002
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1569.002/T1569.002.md
     samples:
       - type: cmd
         id: 14-20
@@ -1466,6 +2038,11 @@ entries:
   - phase: 14
     technique: T1570
     technique_name: Lateral Tool Transfer
+    references:
+      - label: MITRE ATT&CK T1570
+        url: https://attack.mitre.org/techniques/T1570/
+      - label: Atomic Red Team T1570
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1570/T1570.md
     samples:
       - type: cmd
         id: 14-24
@@ -1478,6 +2055,11 @@ entries:
   - phase: 15
     technique: T1005
     technique_name: Data from Local System
+    references:
+      - label: MITRE ATT&CK T1005
+        url: https://attack.mitre.org/techniques/T1005/
+      - label: Atomic Red Team T1005
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1005/T1005.md
     samples:
       - type: cmd
         id: 15-01
@@ -1486,6 +2068,11 @@ entries:
   - phase: 15
     technique: T1039
     technique_name: Data from Network Shared Drive
+    references:
+      - label: MITRE ATT&CK T1039
+        url: https://attack.mitre.org/techniques/T1039/
+      - label: Atomic Red Team T1039
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1039/T1039.md
     samples:
       - type: cmd
         id: 15-02
@@ -1498,6 +2085,11 @@ entries:
   - phase: 15
     technique: T1056.001
     technique_name: Keylogging
+    references:
+      - label: MITRE ATT&CK T1056.001
+        url: https://attack.mitre.org/techniques/T1056/001/
+      - label: Atomic Red Team T1056.001
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1056.001/T1056.001.md
     samples:
       - type: note
         id: 15-04
@@ -1510,6 +2102,9 @@ entries:
   - phase: 15
     technique: T1074
     technique_name: Data Staged
+    references:
+      - label: MITRE ATT&CK T1074
+        url: https://attack.mitre.org/techniques/T1074/
     samples:
       - type: note
         id: 15-06
@@ -1518,6 +2113,11 @@ entries:
   - phase: 15
     technique: T1113
     technique_name: Screen Capture
+    references:
+      - label: MITRE ATT&CK T1113
+        url: https://attack.mitre.org/techniques/T1113/
+      - label: Atomic Red Team T1113
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1113/T1113.md
     samples:
       - type: cmd
         id: 15-07
@@ -1526,6 +2126,9 @@ entries:
   - phase: 15
     technique: T1114
     technique_name: Email Collection
+    references:
+      - label: MITRE ATT&CK T1114
+        url: https://attack.mitre.org/techniques/T1114/
     samples:
       - type: cmd
         id: 15-08
@@ -1538,6 +2141,11 @@ entries:
   - phase: 15
     technique: T1115
     technique_name: Clipboard Data
+    references:
+      - label: MITRE ATT&CK T1115
+        url: https://attack.mitre.org/techniques/T1115/
+      - label: Atomic Red Team T1115
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1115/T1115.md
     samples:
       - type: cmd
         id: 15-10
@@ -1546,6 +2154,11 @@ entries:
   - phase: 15
     technique: T1560.001
     technique_name: Archive via Utility
+    references:
+      - label: MITRE ATT&CK T1560.001
+        url: https://attack.mitre.org/techniques/T1560/001/
+      - label: Atomic Red Team T1560.001
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1560.001/T1560.001.md
     samples:
       - type: cmd
         id: 15-11
@@ -1558,6 +2171,9 @@ entries:
   - phase: 16
     technique: T1029
     technique_name: Scheduled Transfer
+    references:
+      - label: MITRE ATT&CK T1029
+        url: https://attack.mitre.org/techniques/T1029/
     samples:
       - type: cmd
         id: 16-01
@@ -1570,6 +2186,11 @@ entries:
   - phase: 16
     technique: T1041
     technique_name: Exfiltration Over C2 Channel
+    references:
+      - label: MITRE ATT&CK T1041
+        url: https://attack.mitre.org/techniques/T1041/
+      - label: Atomic Red Team T1041
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1041/T1041.md
     samples:
       - type: artifact
         id: 16-03
@@ -1578,6 +2199,11 @@ entries:
   - phase: 16
     technique: T1048
     technique_name: Exfiltration Over Alternative Protocol
+    references:
+      - label: MITRE ATT&CK T1048
+        url: https://attack.mitre.org/techniques/T1048/
+      - label: Atomic Red Team T1048
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1048/T1048.md
     samples:
       - type: cmd
         id: 16-04
@@ -1590,6 +2216,9 @@ entries:
   - phase: 16
     technique: T1537
     technique_name: Transfer Data to Cloud Account
+    references:
+      - label: MITRE ATT&CK T1537
+        url: https://attack.mitre.org/techniques/T1537/
     samples:
       - type: cmd
         id: 16-06
@@ -1602,6 +2231,9 @@ entries:
   - phase: 16
     technique: T1567
     technique_name: Exfiltration Over Web Service
+    references:
+      - label: MITRE ATT&CK T1567
+        url: https://attack.mitre.org/techniques/T1567/
     samples:
       - type: cmd
         id: 16-08
@@ -1614,6 +2246,11 @@ entries:
   - phase: 17
     technique: T1489
     technique_name: Service Stop
+    references:
+      - label: MITRE ATT&CK T1489
+        url: https://attack.mitre.org/techniques/T1489/
+      - label: Atomic Red Team T1489
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1489/T1489.md
     samples:
       - type: note
         id: 17-01
@@ -1622,6 +2259,11 @@ entries:
   - phase: 17
     technique: T1529
     technique_name: System Shutdown/Reboot
+    references:
+      - label: MITRE ATT&CK T1529
+        url: https://attack.mitre.org/techniques/T1529/
+      - label: Atomic Red Team T1529
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1529/T1529.md
     samples:
       - type: note
         id: 17-02
@@ -1630,6 +2272,11 @@ entries:
   - phase: 17
     technique: T1531
     technique_name: Account Access Removal
+    references:
+      - label: MITRE ATT&CK T1531
+        url: https://attack.mitre.org/techniques/T1531/
+      - label: Atomic Red Team T1531
+        url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1531/T1531.md
     samples:
       - type: note
         id: 17-03

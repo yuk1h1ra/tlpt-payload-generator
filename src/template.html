@@ -43,7 +43,7 @@ body{margin:0;background:#0e1013;overflow:hidden}
 #app{height:100%;display:flex;flex-direction:column;--pad:20px}
 button,input{font:inherit;color:inherit;min-width:0}
 button{background:none;border:0;color:inherit;cursor:pointer}
-:where(button,input):focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+:where(a,button,input,summary):focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
 @media (prefers-reduced-motion:no-preference){
   .treebutton,.leaf,.railcell,.btn,.settings,.copy{transition:background-color .1s ease,border-color .1s ease,color .1s ease}
 }
@@ -60,7 +60,7 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 .settings{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12.5px;color:var(--fg);border:1px solid var(--line-strong);padding:4px 11px;min-height:32px;border-radius:5px;white-space:nowrap}
 .settings:hover{background:var(--accent-soft)}
 .settings .gear{width:14px;height:14px;flex:none}
-.settings .setstate{font:500 11px/1 var(--mono);letter-spacing:.02em;color:var(--fg-2);border:1px solid var(--line-strong);border-radius:3px;padding:3px 6px}
+.settings .setstate{font:500 11.5px/1.2 var(--mono);letter-spacing:.02em;color:var(--fg-2);border:1px solid var(--line-strong);border-radius:3px;padding:3px 6px}
 .settings .setstate[data-set="1"]{color:var(--invert-fg);background:var(--accent);border-color:var(--accent)}
 
 /* ---- 18 フェーズ横レール。
@@ -74,18 +74,18 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 .railgroup[data-band="IN"]{--rail-bg:rgba(224,148,140,.075);--rail-line:rgba(224,148,140,.36);--rail-ink:#f2c7c1}
 .railgroup[data-band="THROUGH"]{--rail-bg:rgba(226,178,116,.075);--rail-line:rgba(226,178,116,.36);--rail-ink:#f0d2aa}
 .railgroup[data-band="OUT"]{--rail-bg:rgba(122,196,166,.08);--rail-line:rgba(122,196,166,.38);--rail-ink:#b4e6d3}
-.railband{display:flex;align-items:baseline;gap:6px;font-size:11px;line-height:1.2;letter-spacing:.02em;color:var(--fg-3);white-space:nowrap}
+.railband{display:flex;align-items:baseline;gap:6px;font-size:11.5px;line-height:1.2;letter-spacing:.02em;color:var(--fg-3);white-space:nowrap}
 .railband b{font-weight:700;color:var(--rail-ink)}
 .railband .jpname{font-weight:500;color:var(--fg-2)}
-.railband .rng{font:400 10px/1 var(--mono);color:var(--fg-3);letter-spacing:.02em}
+.railband .rng{font:400 11.5px/1.2 var(--mono);color:var(--fg-3);letter-spacing:.02em}
 .track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;min-width:0}
 .railcell{position:relative;display:flex;flex-direction:column;gap:2px;justify-content:flex-start;min-width:0;
   padding:4px 5px 5px;min-height:44px;text-align:left;border:1px solid var(--line-soft);border-radius:5px;background:transparent}
 .railtop{display:flex;align-items:center;justify-content:space-between;gap:3px;min-height:12px}
-.railcell .idx{font:500 10.5px/1 var(--mono);letter-spacing:.01em;color:var(--fg-3);font-variant-numeric:tabular-nums}
-.railcell .na{font-size:9.5px;line-height:1.1;color:#aeb8c4;white-space:nowrap;letter-spacing:0}
+.railcell .idx{font:500 11.5px/1.2 var(--mono);letter-spacing:.01em;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.railcell .na{font-size:11.5px;line-height:1.1;color:#aeb8c4;white-space:nowrap;letter-spacing:0}
 .railcell .lbl{display:block;flex:none;white-space:normal;overflow-wrap:normal;hyphens:auto;
-  font-size:11px;font-weight:500;color:var(--fg);line-height:1.2;letter-spacing:0;text-wrap:pretty}
+  font-size:11.5px;font-weight:500;color:var(--fg);line-height:1.2;letter-spacing:0;text-wrap:pretty}
 .railcell:enabled{border-color:var(--line)}
 .railcell:enabled:hover{background:rgba(255,255,255,.06);border-color:var(--line-strong)}
 .railcell:disabled{cursor:default;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.018)}
@@ -105,10 +105,10 @@ button{background:none;border:0;color:inherit;cursor:pointer}
   .rail{gap:8px}
   .track{display:flex;gap:2px}
   .railcell{flex:1 1 auto;min-width:min-content;padding-inline:2px}
-  .railcell .lbl{font-size:11px}
+  .railcell .lbl{font-size:11.5px}
 }
 @media (max-width:1359px){
-  .track{grid-auto-columns:88px}
+  .track{grid-auto-columns:108px}
   .railcell{min-height:46px}
 }
 .phaseHint{position:fixed;z-index:70;padding:5px 9px;background:#060708;border:1px solid var(--line-strong);color:var(--fg);font-size:12px;border-radius:4px;pointer-events:none;max-width:94%}
@@ -126,13 +126,13 @@ main{flex:1;min-height:0;display:flex}
 .panehead .pnum{font:600 12px/1.2 var(--mono);color:var(--fg-3);font-variant-numeric:tabular-nums}
 .panehead .pname{font-weight:600;font-size:14px;color:var(--fg);letter-spacing:.005em}
 .panehead .pjp{font-size:11.5px;font-weight:400;color:var(--fg-3)}
-.panehead .unit{margin-left:auto;font-size:11px;font-weight:400;color:var(--fg-3)}
+.panehead .unit{margin-left:auto;font-size:11.5px;font-weight:400;color:var(--fg-3)}
 .legend{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;margin:0;padding:5px 4px 6px;
-  font-size:11px;line-height:1.4;color:var(--fg-3);border-bottom:1px solid var(--line-soft)}
+  font-size:11.5px;line-height:1.45;color:var(--fg-3);border-bottom:1px solid var(--line-soft)}
 .legend-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-.legend .key{width:16px;height:16px;font-size:10px}
+.legend .key{width:16px;height:16px;font-size:11.5px}
 .key{display:inline-flex;align-items:center;justify-content:center;flex:none;width:18px;height:18px;border-radius:4px;
-  border:1px solid var(--line-strong);background:rgba(143,182,199,.12);color:#bfdbe7;font:600 10.5px/1 var(--mono)}
+  border:1px solid var(--line-strong);background:rgba(143,182,199,.12);color:#bfdbe7;font:600 11.5px/1 var(--mono)}
 .tree{flex:1;min-height:0;overflow:auto;scroll-padding:4px;scrollbar-width:thin;scrollbar-color:#3a424d transparent;padding-top:2px}
 
 .branch{border-top:1px solid var(--line-soft)}
@@ -144,8 +144,8 @@ main{flex:1;min-height:0;display:flex}
 .treebutton[aria-expanded="true"] .tw{transform:rotate(90deg);border-left-color:var(--accent)}
 .treebutton .name{flex:1;min-width:0;display:block}
 .treebutton code{display:block;width:max-content;max-width:100%;margin-bottom:2px;font:500 11.5px/1.4 var(--mono);color:#b7d9e7;background:rgba(143,182,199,.10);border-radius:3px;padding:0 4px}
-.treebutton .cnt{flex:none;margin-left:auto;padding-top:3px;font:400 11px/1 var(--mono);color:var(--fg-3);white-space:nowrap}
-.treebutton .cntunit{font:400 10px/1 var(--sans);color:var(--fg-3);margin-right:2px}
+.treebutton .cnt{flex:none;margin-left:auto;padding-top:3px;font:400 11.5px/1.2 var(--mono);color:var(--fg-3);white-space:nowrap}
+.treebutton .cntunit{font:400 11.5px/1.2 var(--sans);color:var(--fg-3);margin-right:2px}
 .treebutton.parent{background:rgba(255,255,255,.03)}
 .treebutton.parent:hover{background:rgba(255,255,255,.06)}
 .treebutton.subrow{font-size:13px;padding-block:5px}
@@ -183,7 +183,7 @@ main{flex:1;min-height:0;display:flex}
 .crumb .tech{color:var(--fg-2);min-width:0;overflow-wrap:break-word}
 .route{display:grid;gap:4px;margin-top:7px}
 .route-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;min-width:0;font-size:12.5px;line-height:1.45;color:var(--fg-2)}
-.route .rk{flex:none;font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--fg-3);border:1px solid var(--line-strong);border-radius:3px;padding:1px 5px}
+.route .rk{flex:none;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--fg-3);border:1px solid var(--line-strong);border-radius:3px;padding:1px 5px}
 .route code{flex:none;font:500 12px/1.3 var(--mono);color:#a8d4e6}
 .route .ren{min-width:0;overflow-wrap:break-word}
 .route .rja{color:var(--fg-3);font-size:11.5px}
@@ -192,24 +192,24 @@ main{flex:1;min-height:0;display:flex}
 .inline-editor{min-width:0;margin:10px 0 0;padding:7px 10px 9px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.022)}
 .inline-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
 .inline-title{font-size:11.5px;font-weight:600;line-height:1.4;color:var(--fg-2)}
-.inline-hint{font-size:10.5px;line-height:1.5;color:var(--fg-3)}
+.inline-hint{font-size:11.5px;line-height:1.5;color:var(--fg-3)}
 .inline-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:6px 8px;padding-top:5px}
 .ifield{display:flex;flex-direction:column;gap:2px;min-width:0}
-.ifield .ik{display:flex;align-items:baseline;justify-content:space-between;gap:4px;font:500 11px/1.25 var(--mono);color:var(--fg-2)}
-.ikstate{font:400 10px/1.2 var(--sans);color:var(--warn);white-space:nowrap}
+.ifield .ik{display:flex;align-items:baseline;justify-content:space-between;gap:4px;font:500 11.5px/1.3 var(--mono);color:var(--fg-2)}
+.ikstate{font:400 11.5px/1.3 var(--sans);color:var(--warn);white-space:nowrap}
 .ifield input{width:100%;min-width:0;height:32px;background:var(--input);color:var(--fg);border:1px solid var(--input-line);border-radius:4px;padding:0 7px;font:400 12.5px/1.4 var(--mono)}
-.ifield input::placeholder{color:#9ba7b4;font-size:10.5px;opacity:1}
+.ifield input::placeholder{color:#9ba7b4;font-size:11.5px;opacity:1}
 .ifield input:hover{border-color:#95a4b4}
 .ifield input:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
 .ifield input[aria-invalid="true"]{border-color:var(--bad);background:#2a1717}
-.ierr{font-size:10.5px;line-height:1.35;color:var(--bad);overflow-wrap:break-word}
+.ierr{font-size:11.5px;line-height:1.4;color:var(--bad);overflow-wrap:break-word}
 .imask{display:flex;flex-direction:column;gap:2px;min-width:0}
-.imask .ik{font:500 11px/1.25 var(--mono);color:var(--fg-2)}
-.imask .imaskval{display:flex;align-items:center;height:32px;padding:0 7px;border:1px dashed var(--line-strong);border-radius:4px;background:#191e25;color:var(--fg-3);font:400 11px/1 var(--mono);letter-spacing:.02em}
+.imask .ik{font:500 11.5px/1.3 var(--mono);color:var(--fg-2)}
+.imask .imaskval{display:flex;align-items:center;height:32px;padding:0 7px;border:1px dashed var(--line-strong);border-radius:4px;background:#191e25;color:var(--fg-3);font:400 11.5px/1.2 var(--mono);letter-spacing:.02em}
 
 .previewhead{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:12px 0 6px}
-.previewlabel{font-size:11px;letter-spacing:.04em;color:var(--fg-3);white-space:nowrap}
-.unfilled{display:inline-flex;align-items:center;max-width:100%;font:500 11px/1.35 var(--mono);color:#f2d39c;background:rgba(233,194,122,.1);
+.previewlabel{font-size:11.5px;letter-spacing:.04em;color:var(--fg-3);white-space:nowrap}
+.unfilled{display:inline-flex;align-items:center;max-width:100%;font:500 11.5px/1.4 var(--mono);color:#f2d39c;background:rgba(233,194,122,.1);
   border:1px dashed rgba(233,194,122,.6);border-radius:4px;padding:2px 6px;overflow-wrap:break-word}
 .copy{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-left:auto;flex:none;white-space:nowrap;min-width:11.5em;min-height:34px;
   font-size:12.5px;font-weight:500;padding:6px 13px;border:1px solid var(--input-line);border-radius:5px;background:var(--input);color:var(--fg)}
@@ -222,16 +222,34 @@ main{flex:1;min-height:0;display:flex}
 .code{background:var(--input);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-height:52px;
   font:400 14px/1.65 var(--mono);color:#e4ebf3;overflow-wrap:break-word;letter-spacing:0;white-space:pre-wrap;
   display:flex;align-items:baseline;gap:10px;user-select:text}
-.code .mark{flex:none;display:inline-flex;align-items:center;gap:5px;color:var(--accent);font:500 11px/1.6 var(--sans);white-space:nowrap}
-.code .mark .key{width:17px;height:17px;font-size:10px}
+.code .mark{flex:none;display:inline-flex;align-items:center;gap:5px;color:var(--accent);font:500 11.5px/1.6 var(--sans);white-space:nowrap}
+.code .mark .key{width:17px;height:17px;font-size:11.5px}
 .codebody{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
 .tok-unset{color:#f6d79f;background:rgba(233,194,122,.14);border-bottom:1px dashed #e9c27a;border-radius:2px;padding:0 1px;
   text-decoration:underline dashed #e9c27a 1px;text-underline-offset:3px;font-weight:500}
 .disclaimer{margin:8px 0 0;font-size:11.5px;line-height:1.5;color:var(--fg-3)}
-.actionstatus{margin:6px 0 0;font-size:12px;line-height:1.45;color:var(--fg-2);overflow-wrap:break-word}
-.actionstatus:empty{display:none}
+.actionstatus{margin:6px 0 0;font-size:12px;line-height:1.45;color:var(--fg-2);overflow-wrap:break-word;min-height:1.45em}
 .actionstatus.warn{color:#f2d39c}
 .actionstatus.bad{color:var(--bad)}
+
+/* ---- 詳細末尾の参考リンク ---- */
+.back-to-list{display:none}
+.refjump{display:none}
+.refs{margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:12px;color:var(--fg-2)}
+.refshead{margin:0;display:flex;align-items:baseline;gap:6px;font-size:12px;font-weight:600;line-height:1.4;color:var(--fg)}
+.refs-count{font:400 11.5px/1.4 var(--mono);color:var(--fg-3)}
+.refsnote{margin:2px 0 6px;font-size:11.5px;line-height:1.45;color:var(--fg-3)}
+.reflist{list-style:none;margin:0;padding:0}
+.ref-item{border-top:1px solid var(--line-soft)}
+.ref-item:first-child{border-top:0}
+.ref-link{display:flex;align-items:flex-start;gap:6px;width:100%;min-height:38px;padding:6px 2px;color:#a8d4e6;text-decoration:none}
+.ref-link:hover .ref-label{text-decoration-thickness:2px}
+.ref-main{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.ref-label{font-size:13px;line-height:1.45;color:#a8d4e6;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.ref-host{font:400 11.5px/1.4 var(--mono);color:var(--fg-3);overflow-wrap:anywhere}
+.ref-ext{flex:none;width:13px;height:13px;margin:3px 0 0 auto;color:#a8d4e6}
+.refmore{margin:0}
+.refmore summary{cursor:pointer;min-height:34px;padding:6px 2px;font-size:12px;line-height:1.4;color:var(--fg-2)}
 
 /* ---- 設定ダイアログ ---- */
 #settings{padding:0;width:min(560px,94vw);max-width:none;max-height:92dvh;color:var(--fg);background:var(--raised);
@@ -249,17 +267,17 @@ main{flex:1;min-height:0;display:flex}
 .setgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
 .setrow{display:flex;flex-direction:column;gap:4px;min-width:0}
 .setrow .sk{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;font:500 11.5px/1.25 var(--mono);letter-spacing:0;color:var(--fg-2)}
-.setrow .sja{font:400 10.5px/1.25 var(--sans);color:var(--fg-3)}
+.setrow .sja{font:400 11.5px/1.3 var(--sans);color:var(--fg-3)}
 .setrow input{width:100%;min-width:0;height:34px;background:var(--input);color:var(--fg);border:1px solid var(--input-line);border-radius:4px;padding:0 8px;font:400 13px var(--mono)}
-.setrow input::placeholder{color:#9ba7b4;font-size:11px;opacity:1}
+.setrow input::placeholder{color:#9ba7b4;font-size:11.5px;opacity:1}
 .setrow input:hover{border-color:#95a4b4}
 .setrow input:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
 .setrow input[aria-invalid="true"]{border-color:var(--bad);background:#2a1717}
-.ferr{font-size:10.5px;line-height:1.35;color:var(--bad);overflow-wrap:break-word}
+.ferr{font-size:11.5px;line-height:1.4;color:var(--bad);overflow-wrap:break-word}
 .setmask{display:flex;align-items:center;gap:7px;height:34px;background:#191e25;border:1px dashed var(--line-strong);border-radius:4px;padding:0 8px;
   color:var(--fg-3);letter-spacing:1.5px;user-select:none;cursor:default}
 .setmask svg{width:13px;height:13px;flex:none;stroke:currentColor;stroke-width:1.6;fill:none}
-.setmask .fixednote{margin-left:auto;font:400 10.5px/1 var(--sans);letter-spacing:0;color:var(--fg-3)}
+.setmask .fixednote{margin-left:auto;font:400 11.5px/1.2 var(--sans);letter-spacing:0;color:var(--fg-3)}
 #alert{flex:none;margin:0;padding:0 14px 6px;font-size:12px;line-height:1.5;color:var(--bad);overflow-wrap:break-word}
 #alert:empty{display:none}
 .setfoot{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
@@ -278,31 +296,40 @@ main{flex:1;min-height:0;display:flex}
   .settings{min-height:30px;padding-block:3px}
   .rail{padding-block:4px}
   .railgroup{padding:3px 5px 4px;gap:3px}
-  .railband{font-size:10.5px}
+  .railband{font-size:11.5px}
   .railcell{padding:2px 4px 3px;gap:1px;min-height:40px}
-  .railcell .lbl{font-size:11px;line-height:1.15}
+  .railcell .lbl{font-size:11.5px;line-height:1.2}
   .sheet{padding:8px var(--pad)}
-  .crumb{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+  .crumb{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
   .crumb i{margin:0 3px}
   .route{margin-top:3px;gap:2px}
   .route-row{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;line-height:1.35}
-  .route .rk{font-size:9.5px;margin-right:4px;padding:0 3px}
-  .route code{font-size:11px;margin-right:4px}
-  .route .rja{font-size:10.5px;margin-left:4px}
+  .route .rk{font-size:11.5px;margin-right:4px;padding:0 3px}
+  .route code{font-size:11.5px;margin-right:4px}
+  .route .rja{font-size:11.5px;margin-left:4px}
   .proc-title{margin:3px 0 0;font-size:16px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .inline-editor{margin-top:5px;padding:4px 7px 6px}
-  .inline-title{font-size:11px}
-  .inline-hint{font-size:10px}
+  .inline-title{font-size:11.5px}
+  .inline-hint{font-size:11.5px}
   .inline-fields{gap:4px 6px;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));padding-top:3px}
-  .ifield .ik{font-size:10.5px}
+  .ifield .ik{font-size:11.5px}
   .ifield input,.imask .imaskval{height:28px}
   .ifield input{font-size:12px;padding:0 6px}
   .previewhead{margin:6px 0 4px;gap:3px 6px}
-  .previewlabel{font-size:10.5px}
+  .previewlabel{font-size:11.5px}
   .copy{min-height:30px;padding:4px 9px;font-size:11.5px;min-width:10.5em}
   .code{padding:7px 9px;min-height:40px;font-size:13px;line-height:1.5}
-  .disclaimer{margin-top:4px;font-size:10.5px;line-height:1.4}
-  .actionstatus{margin-top:3px;font-size:11px}
+  .disclaimer{margin-top:4px;font-size:11.5px;line-height:1.4}
+  .actionstatus{margin-top:3px;font-size:11.5px;min-height:1.45em}
+  .refjump{display:inline-flex;align-items:center;gap:4px;margin:2px 0 0;padding:2px 6px;min-height:28px;font-size:11.5px;line-height:1.2;color:#a8d4e6;border:1px solid var(--line-strong);border-radius:4px;background:rgba(255,255,255,.02)}
+  .refjump[hidden]{display:none!important}
+  .refs{margin-top:8px;padding-top:6px}
+  .refshead{font-size:11.5px}
+  .refsnote{margin:0 0 3px;font-size:11.5px;line-height:1.35}
+  .ref-link{min-height:32px;padding:3px 2px;align-items:baseline}
+  .ref-main{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:2px 6px}
+  .ref-ext{margin-top:1px}
+  .refmore summary{min-height:30px;padding:3px 2px;font-size:11.5px}
   .setdesc{padding:5px 12px}
   .setdesc-full{display:none}
   .setdesc-short{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -311,12 +338,13 @@ main{flex:1;min-height:0;display:flex}
   .setgrid{gap:6px 10px}
   .setrow{gap:3px}
   .setrow input,.setmask{height:30px}
-  .ferr{font-size:10px}
+  .ferr{font-size:11.5px}
   #alert{padding:0 12px 4px}
 }
 
 /* ---- 狭幅 (≤700px): 1 列 + ページ全体の縦スクロール（WCAG リフロー） ---- */
 @media (max-width:700px){
+  .back-to-list{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 0 2px;padding:6px 2px;font-size:12.5px;line-height:1.4;color:var(--fg-2);text-decoration:underline;text-underline-offset:2px}
   html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
   #screen{height:auto;min-height:100dvh;overflow:visible;--pad:12px}
   #app{height:auto;min-height:100dvh}
@@ -353,6 +381,8 @@ main{flex:1;min-height:0;display:flex}
   .setclose{width:44px;height:44px}
   .setrow input,.setmask{height:44px}
   .ifield input,.imask .imaskval{height:44px}
+  .ref-link{min-height:44px}
+  .refmore summary{min-height:44px}
 }
 
 /* ---- forced-colors: 選択状態を枠線でも示す ---- */
@@ -381,26 +411,37 @@ main{flex:1;min-height:0;display:flex}
       <div class="columns">
         <nav class="treepane" aria-labelledby="pane-heading">
           <h2 class="panehead" id="pane-heading"><span class="pnum"></span><span class="pname" lang="en"></span><span class="pjp"></span><span class="unit">見本数</span></h2>
-          <p class="legend" aria-label="見本の種類: A 成果物・ファイル、C コマンド例、N 注記"><span class="legend-item"><span class="key" aria-hidden="true">A</span>成果物・ファイル</span><span class="legend-item"><span class="key" aria-hidden="true">C</span>コマンド例</span><span class="legend-item"><span class="key" aria-hidden="true">N</span>注記</span></p>
+          <p class="legend" role="group" aria-label="見本の種類: A 成果物・ファイル、C コマンド例、N 注記"><span class="legend-item"><span class="key" aria-hidden="true">A</span>成果物・ファイル</span><span class="legend-item"><span class="key" aria-hidden="true">C</span>コマンド例</span><span class="legend-item"><span class="key" aria-hidden="true">N</span>注記</span></p>
           <div class="tree"></div>
         </nav>
         <section class="detail" aria-label="プレビュー">
           <div class="sheet" id="preview" tabindex="0" role="region" aria-label="選択中の表示例">
+            <button type="button" class="back-to-list" id="back-to-list">一覧へ戻る</button>
             <p class="crumb"></p>
-            <div class="route" aria-label="参照技法"></div>
+            <div class="route" role="group" aria-label="参照技法"></div>
             <h2 class="proc-title"></h2>
+            <button type="button" class="refjump" id="refjump" hidden></button>
             <div class="inline-editor" id="inline-editor" role="group" aria-labelledby="inline-title" hidden>
               <div class="inline-head"><span class="inline-title" id="inline-title">この手順の入力</span><span class="inline-hint">変更はプレビューへ即時反映</span></div>
               <div class="inline-fields" id="inline-fields"></div>
             </div>
             <div class="previewhead">
-              <span class="previewlabel">プロシージャ欄</span>
+              <span class="previewlabel">内容</span>
               <span class="unfilled" id="unfilled" hidden></span>
               <button class="copy" type="button" title="プレビュー本文をコピー">コピー</button>
             </div>
-            <div class="code"><span class="mark" aria-hidden="true"></span><span class="codebody"></span></div>
+            <div class="code" role="group"><span class="mark" aria-hidden="true"></span><span class="codebody"></span></div>
             <p class="disclaimer">フェーズとの対応は画面上の例です。日本語名は参考訳です。</p>
             <p class="actionstatus" id="action-status" role="status" aria-live="polite" aria-atomic="true"></p>
+            <section class="refs" id="refs" aria-labelledby="refs-title" hidden>
+              <h3 class="refshead" id="refs-title">参考リンク <span class="refs-count" id="refs-count"></span></h3>
+              <p class="refsnote">外部サイト・新しいタブで開きます</p>
+              <ul class="reflist" id="ref-list"></ul>
+              <details class="refmore" id="ref-more" hidden>
+                <summary id="ref-more-summary"></summary>
+                <ul class="reflist" id="ref-list-more"></ul>
+              </details>
+            </section>
             <p class="sr-only" id="view-status" role="status" aria-live="polite" aria-atomic="true"></p>
           </div>
         </section>
@@ -482,7 +523,8 @@ const markEl=$('.code .mark'),bodyEl=$('.codebody'),routeEl=$('.route'),unfilled
 const paneNumEl=$('.panehead .pnum'),paneNameEl=$('.panehead .pname'),paneJpEl=$('.panehead .pjp');
 const settingsDialog=$('#settings'),settingsBtn=$('.settings'),setState=$('.setstate'),setStatus=$('#set-status');
 const alertEl=$('#alert'),viewStatusEl=$('#view-status'),actionStatusEl=$('#action-status');
-const copyBtn=$('.copy'),sheetEl=$('.sheet');
+const copyBtn=$('.copy'),sheetEl=$('.sheet'),backToList=$('#back-to-list');
+const refsEl=$('#refs'),refsCountEl=$('#refs-count'),refListEl=$('#ref-list'),refMoreEl=$('#ref-more'),refMoreSummary=$('#ref-more-summary'),refListMoreEl=$('#ref-list-more'),refJump=$('#refjump');
 const inlineEditor=$('#inline-editor'),inlineFields=$('#inline-fields');
 const inputs=[...settingsDialog.querySelectorAll('input[data-field]')];
 const FIELDS=inputs.map(el=>el.dataset.field);
@@ -502,6 +544,7 @@ const META={
   EXFIL:{ja:'外部転送先ホスト',ex:'203.0.113.10',max:48}
 };
 const KIND={cmd:{k:'C',label:'コマンド例'},note:{k:'N',label:'注記'},artifact:{k:'A',label:'成果物・ファイル'}};
+const labelOf=k=>{const m=META[k];return m&&m.ja?m.ja:k;};
 const kindOf=style=>KIND[style]||KIND.artifact;
 const num=i=>String(i).padStart(2,'0');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -731,7 +774,7 @@ function renderInlineEditor(tpl){
     const meta=META[key]||{};
     const field=document.createElement('label');field.className='ifield';
     const top=document.createElement('span');top.className='ik';
-    const name=document.createElement('span');name.textContent=key;
+    const name=document.createElement('span');name.textContent=labelOf(key);name.title=key;
     const state=document.createElement('span');state.className='ikstate';
     top.append(name,state);
     const err=document.createElement('span');err.className='ierr';err.id='ierr-'+key;err.hidden=true;
@@ -838,16 +881,52 @@ function updatePreview(){
   $('.code').dataset.key=id;
   $('.code').setAttribute('aria-label',kind.label+'の表示例');
   unfilledEl.hidden=!res.missing.length;
-  unfilledEl.textContent=res.missing.length?'未入力: '+res.missing.join(', '):'';
+  unfilledEl.textContent=res.missing.length?'未入力: '+res.missing.map(labelOf).join(', '):'';
   if(res.missing.length)$('.code').setAttribute('aria-describedby','unfilled');
   else $('.code').removeAttribute('aria-describedby');
   resetCopyButton();
   setAction('','');
 }
+function safeExternalUrl(raw){
+  if(typeof raw!=='string')return null;
+  try{
+    const u=new URL(raw);
+    if(u.protocol!=='https:'||!u.hostname||u.username||u.password)return null;
+    return u;
+  }catch(err){return null;}
+}
+function createRefItem(ref){
+  const u=safeExternalUrl(ref.url);if(!u)return null;
+  const label=String(ref.label||'').trim()||u.hostname;
+  const li=document.createElement('li');li.className='ref-item';
+  const a=document.createElement('a');a.className='ref-link';a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';
+  const main=document.createElement('span');main.className='ref-main';
+  const lab=document.createElement('span');lab.className='ref-label';lab.textContent=label;
+  const host=document.createElement('span');host.className='ref-host';host.textContent=u.hostname;
+  main.append(lab,host);
+  const ext=document.createElementNS('http://www.w3.org/2000/svg','svg');ext.setAttribute('class','ref-ext');ext.setAttribute('viewBox','0 0 16 16');ext.setAttribute('aria-hidden','true');
+  ext.innerHTML='<path d="M6 3h7v7M13 3 5 11M11 9v4H3V5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
+  const sr=document.createElement('span');sr.className='sr-only';sr.textContent='(外部サイト、新しいタブで開く)';
+  a.append(main,ext,sr);li.append(a);return li;
+}
+function renderReferences(meta){
+  refListEl.textContent='';refListMoreEl.textContent='';refMoreEl.open=false;refMoreEl.hidden=true;refMoreSummary.textContent='';
+  const raw=meta&&Array.isArray(meta.references)?meta.references:[];
+  const refs=raw.filter(r=>r&&typeof r.label==='string'&&r.label.trim()&&typeof r.url==='string'&&safeExternalUrl(r.url));
+  if(!refs.length){refsEl.hidden=true;refJump.hidden=true;refJump.textContent='';return;}
+  refsEl.hidden=false;refsCountEl.textContent=refs.length+'件';
+  refJump.hidden=false;refJump.textContent='参考 '+refs.length;
+  for(const ref of refs.slice(0,3)){const li=createRefItem(ref);if(li)refListEl.append(li);}
+  if(refs.length>3){
+    const rest=refs.slice(3);refMoreEl.hidden=false;refMoreSummary.textContent='ほか '+rest.length+' 件を表示';
+    for(const ref of rest){const li=createRefItem(ref);if(li)refListMoreEl.append(li);}
+  }
+}
 function selectDetail(){
   const [,,items]=groups[group];
   updatePreview();
   renderInlineEditor(items[choice][3]);
+  renderReferences(groups[group][3]);
 }
 
 /* ---- コピー ---- */
@@ -876,7 +955,7 @@ async function copyCurrent(){
   copyBtn.removeAttribute('data-done');copyBtn.removeAttribute('data-fail');
   if(ok){
     copyBtn.textContent='コピーしました';copyBtn.setAttribute('data-done','');
-    if(missing.length)setAction('コピーしました。未入力'+missing.length+'件（'+missing.join(', ')+'）を含みます。','warn');
+    if(missing.length)setAction('コピーしました。未入力'+missing.length+'件（'+missing.map(labelOf).join(', ')+'）を含みます。','warn');
     else setAction('コピーしました。','');
     copyTimer=setTimeout(()=>{copyTimer=0;if(seq===copySeq){copyBtn.textContent='コピー';copyBtn.removeAttribute('data-done');}},3000);
   }else{
@@ -913,7 +992,7 @@ function onModalInput(el,overflow){
   if(alertEl.textContent){
     const bad=modalResults();
     const i=bad.findIndex(r=>!r.ok);
-    alertEl.textContent=i<0?'':'入力に誤りがあります: '+inputs[i].dataset.field+' は '+bad[i].msg+'。';
+    alertEl.textContent=i<0?'':'入力に誤りがあります: '+labelOf(inputs[i].dataset.field)+' は '+bad[i].msg+'。';
   }
 }
 function openSettings(){
@@ -939,7 +1018,7 @@ function applySettings(){
   if(firstBad>=0){
     const badEl=inputs[firstBad],badRes=results[firstBad];
     const badCount=results.filter(r=>!r.ok).length;
-    alertEl.textContent='入力に誤りがあります: '+badEl.dataset.field+' は '+badRes.msg+'。'+(badCount>1?'ほか '+(badCount-1)+' 項目も確認してください。':'');
+    alertEl.textContent='入力に誤りがあります: '+labelOf(badEl.dataset.field)+' は '+badRes.msg+'。'+(badCount>1?'ほか '+(badCount-1)+' 項目も確認してください。':'');
     syncStatus();
     badEl.focus({preventScroll:true});
     badEl.scrollIntoView({block:'nearest'});
@@ -964,8 +1043,8 @@ function updateAll(opts){
   selectDetail();
   const [,,items]=groups[group];
   announceView(items[choice][0]);
+  sheetEl.scrollTop=0;
   if(opts&&opts.resetScroll){
-    sheetEl.scrollTop=0;
     treeEl.scrollTop=0;
     const leaf=treeEl.querySelector('.leaf[aria-pressed="true"]');
     if(leaf)leaf.scrollIntoView({block:'nearest'});
@@ -1159,6 +1238,12 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){phaseHint.hidden=true;placeTip(null);}
 });
 $('.skip').addEventListener('click',()=>sheetEl.focus());
+backToList.addEventListener('click',()=>{
+  const target=treeEl.querySelector('.leaf[aria-pressed="true"]')||treeEl.querySelector('.treebutton');
+  treeEl.scrollIntoView({block:'start'});
+  if(target)target.focus({preventScroll:true});
+});
+refJump.addEventListener('click',()=>refsEl.scrollIntoView({block:'nearest'}));
 
 /* ---- 設定ダイアログのイベント ---- */
 settingsBtn.addEventListener('click',openSettings);

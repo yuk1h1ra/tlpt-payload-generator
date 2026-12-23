@@ -4,16 +4,20 @@ import hashlib
 import json
 import re
 import sys
-import tomllib
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+
+try:
+    import yaml
+except ImportError as exc:
+    raise SystemExit('PyYAML is required; run: python3 -m pip install -r requirements.txt') from exc
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'src'
 DATA = SRC / 'data'
 TEMPLATE = SRC / 'template.html'
 CATALOG = DATA / 'attack-catalog.json'
-COMMANDS = DATA / 'payload-commands.toml'
+COMMANDS = DATA / 'payload-commands.yaml'
 OUTPUT = ROOT / 'dist' / 'site' / 'index.html'
 COUNTS = {'enterprise': (227, 479), 'mobile': (78, 47), 'ics': (78, 26)}
 VERSION = '0.4.0'
@@ -31,6 +35,36 @@ TEXT_PREFIXES = ('（note）', '（設定型）', '（成果物型）', '（シ�
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+class UniqueKeyLoader(yaml.SafeLoader):
+    """SafeLoader that rejects duplicate mapping keys."""
+
+    def construct_mapping(self, node, deep=False):
+        if not isinstance(node, yaml.MappingNode):
+            raise yaml.constructor.ConstructorError(
+                None, None, f'expected a mapping node, but found {node.id}', node.start_mark)
+        self.flatten_mapping(node)
+        mapping = {}
+        for key_node, value_node in node.value:
+            key = self.construct_object(key_node, deep=deep)
+            try:
+                duplicate = key in mapping
+            except TypeError as exc:
+                raise yaml.constructor.ConstructorError(
+                    None, None, f'unhashable key {key!r}', key_node.start_mark) from exc
+            if duplicate:
+                raise yaml.constructor.ConstructorError(
+                    None, None, f'duplicate key {key!r}', key_node.start_mark)
+            mapping[key] = self.construct_object(value_node, deep=deep)
+        return mapping
+
+
+def read_commands():
+    try:
+        return yaml.load(COMMANDS.read_text(encoding='utf-8'), Loader=UniqueKeyLoader)
+    except (OSError, yaml.YAMLError) as exc:
+        raise ValueError(f'Failed to load YAML src/data/payload-commands.yaml: {exc}') from exc
 
 
 def read_names():
@@ -68,11 +102,11 @@ def read_phases(source):
 
 
 def read_examples(source, catalog):
-    require(set(source) == {'meta','phases','entries'}, 'Unexpected command keys')
+    require(isinstance(source, dict) and set(source) == {'meta','phases','entries'}, 'Unexpected command keys')
     meta = source['meta']
     require(isinstance(meta, dict) and set(meta) == {'version','source','tokens'}, 'Unexpected command meta')
     require(meta.get('version') == VERSION, 'Unexpected command version')
-    require(meta.get('source') == 'src/data/payload-commands.toml', 'Unexpected command source')
+    require(meta.get('source') == 'src/data/payload-commands.yaml', 'Unexpected command source')
     require(meta.get('tokens') == TOKENS, 'Unexpected command tokens')
     phases, phases_jp = read_phases(source)
     names = {row['id']:(row['en'],row.get('ja',''))
@@ -170,8 +204,7 @@ def digest(content):
 def render():
     template = TEMPLATE.read_text(encoding='utf-8')
     catalog = read_names()
-    with COMMANDS.open('rb') as handle:
-        source = tomllib.load(handle)
+    source = read_commands()
     parts = {
         'DATA': encode(read_examples(source, catalog)),
     }

@@ -34,11 +34,12 @@ tlpt-payload-generator/
 │  ├─ template.html
 │  ├─ build.py
 │  └─ data/
-│     ├─ payload-commands.toml
+│     ├─ payload-commands.yaml
 │     ├─ attack-catalog.json
 │     └─ MITRE-LICENSE.txt
 ├─ tools/
 │  └─ package.py
+├─ requirements.txt
 ├─ .gitignore
 └─ README.md
 ```
@@ -51,24 +52,25 @@ tlpt-payload-generator/
 | `.github/workflows/ci.yml` | Pull Request でビルド・検証のみを実行するワークフロー。Pages へのデプロイは行わない。 |
 | `src/template.html` | 画面の HTML・CSS・JS テンプレート。`DATA` と script/style ハッシュを差し込みます。右ペインのインライン入力は実行時に JavaScript で生成します。 |
 | `src/build.py` | `src/template.html` と `src/data/*` を読み、`dist/site/index.html` を生成するビルドスクリプト。 |
-| `src/data/payload-commands.toml` | 表示内容の正本。18 フェーズ、107 グループ、210 件の見本を管理します。 |
+| `src/data/payload-commands.yaml` | 表示内容の YAML 正本。18 フェーズ、107 グループ、210 件の見本を管理します。PyYAML の安全なローダーで読み込み、重複キーはビルドエラーになります。 |
 | `src/data/attack-catalog.json` | 技法 ID・英語名・日本語名の参照カタログ。 |
 | `src/data/MITRE-LICENSE.txt` | MITRE ATT&CK の著作権表示・利用条件。 |
 | `tools/package.py` | ビルドと検証の入口。`--check` で既存出力と再生成結果の一致および安全検査を実行。`--help` で使い方を表示。 |
-| `.gitignore` | `dist/`、`__pycache__/`、`*.pyc` などを除外。 |
+| `requirements.txt` | Python 依存関係。`PyYAML==6.0.1` を記載します。 |
+| `.gitignore` | `dist/`、`__pycache__/`、`*.pyc`、`.venv/` などを除外。 |
 | `README.md` | 本ファイル。 |
 
 ## データ更新と自動デプロイ
 
-1. `src/data/payload-commands.toml` を編集します（フェーズ、グループ、サンプルの追加・修正）。
+1. `src/data/payload-commands.yaml` を編集します（フェーズ、グループ、サンプルの追加・修正）。YAML は 2 スペースインデント・ブロックスタイルで記述し、マッピングの重複キーは使えません。
 2. 変更を `main` に取り込みます（push またはマージ）。
-3. `main` で `src/**`、`tools/package.py`、`.github/workflows/pages.yml` の変更を検知して GitHub Actions のデプロイワークフローが起動します。
-4. build ジョブが Pages 設定を確認したうえで `python3 tools/package.py` により生成し、`python3 tools/package.py --check` で検証して、`dist/site` を Pages アーティファクトとしてアップロードします。
+3. `main` で `src/**`、`tools/package.py`、`requirements.txt`、`.github/workflows/pages.yml` の変更を検知して GitHub Actions のデプロイワークフローが起動します。
+4. build ジョブが `requirements.txt` の依存関係をインストールし、Pages 設定を確認したうえで `python3 tools/package.py` により生成し、`python3 tools/package.py --check` で検証して、`dist/site` を Pages アーティファクトとしてアップロードします。
 5. deploy ジョブが GitHub Pages（`github-pages` 環境）へ配信します。配信内容は `dist/site/index.html` のみです。Actions タブから `workflow_dispatch` で手動実行もできます。デプロイの同時実行は `group: pages` で直列化し、実行中のデプロイを中断しないよう `cancel-in-progress: false` としています。
 
-Pull Request では `.github/workflows/ci.yml` が `src/**`、`tools/package.py`、`.github/workflows/pages.yml`、`.github/workflows/ci.yml` の変更を対象に、`contents: read` 権限でビルドと `--check` 検証だけを実行します。Pages へのデプロイは行いません。
+Pull Request では `.github/workflows/ci.yml` が `src/**`、`tools/package.py`、`requirements.txt`、`.github/workflows/pages.yml`、`.github/workflows/ci.yml` の変更を対象に、`requirements.txt` の依存関係をインストールしたうえで `contents: read` 権限でビルドと `--check` 検証だけを実行します。Pages へのデプロイは行いません。
 
-技法の見出しと参照情報（ID・英語名・日本語名）は `src/data/attack-catalog.json` の名称を優先して解決します。TOML の `technique_name` は表示名の上書きには使われず、カタログの Enterprise 英語名と完全一致することをビルド時に検証します。カタログに存在しない技法 ID・サブテクニックの親 ID、重複またはフェーズ接頭辞と不一致の見本 ID、件数不一致はビルドエラーになります。
+技法の見出しと参照情報（ID・英語名・日本語名）は `src/data/attack-catalog.json` の名称を優先して解決します。YAML の `technique_name` は表示名の上書きには使われず、カタログの Enterprise 英語名と完全一致することをビルド時に検証します。カタログに存在しない技法 ID・サブテクニックの親 ID、重複またはフェーズ接頭辞と不一致の見本 ID、件数不一致、YAML の重複キーはビルドエラーになります。
 
 データ品質は次の点もビルド時に検証します。
 
@@ -108,9 +110,10 @@ Pull Request では `.github/workflows/ci.yml` が `src/**`、`tools/package.py`
 
 ## ローカルでのビルドと確認
 
-Python 3.11 以降（GitHub Actions では 3.12）の標準ライブラリのみを使用します。追加の依存関係はありません。
+Python 3.11 以降（GitHub Actions では 3.12）と PyYAML 6.0.1 を使用します。依存関係は `requirements.txt` に記載しており、`src/build.py` は YAML の正本 `src/data/payload-commands.yaml` を PyYAML の安全なローダー（`SafeLoader` 相当、重複キー検出付き）で読み込みます。
 
 ```sh
+python3 -m pip install --disable-pip-version-check -r requirements.txt
 python3 tools/package.py
 python3 tools/package.py --check
 ```

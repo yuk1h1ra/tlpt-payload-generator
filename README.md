@@ -4,7 +4,7 @@ UKC の 18 フェーズと MITRE ATT&CK の分類名を参照しながら、TLPT
 
 ## 画面の概要
 
-- 全 18 フェーズのうち、見本がある 15 フェーズ（3〜17）で 129 グループ・329 件を表示します。左のツリーでテクニックとプロシージャを選び、右のプレビューで内容を確認します。見本は Windows 10/11・Server 2019/2022 を想定した Windows ネイティブ手順に加え、プロキシチェーン経由で運用ホストから実行する Linux/Python 製 AD ツール（impacket、nxc、certipy、bloodhound-python 等）の例を含みます。クラウド専用・Linux ローカル権限昇格・モバイル等の見本は含めません。
+- 全 18 フェーズのうち、見本がある 15 フェーズ（3〜17）で 129 グループ・348 件を表示します。左のツリーでテクニックとプロシージャを選び、右のプレビューで内容を確認します。見本は Windows 10/11・Server 2019/2022 を想定した Windows ネイティブ手順に加え、プロキシチェーン経由で運用ホストから実行する Linux/Python 製 AD ツール（impacket、nxc、certipy、bloodhound-python 等）の例を含みます。クラウド専用・Linux ローカル権限昇格・モバイル等の見本は含めません。
 - 横レールには 18 フェーズの正式な英語名を番号付きで表示し、IN（初期侵入）・THROUGH（内部伝播）・OUT（目的遂行）の 3 帯を見出しと控えめな色（ローズ／アンバー／ティール）で区別します。各帯は `role="group"` と帯名の `aria-label` を持ち、帯見出しは狭い画面でも省略しません。現在フェーズは反転表示です。
 - レールは常に 1 段のストリップで、広い画面では 3 帯を横幅に配分し、狭い画面・低い高さではセル幅を保って横スクロールします。フェーズ名は 11px 以上を目安にし、セルは最長単語より狭くならないようにしています。表示例のないフェーズは「例なし」を併記し、読めるコントラストを保ちます。横スクロールはキーボードの左右矢印・Home/End でも操作できます。
 - 幅 700px 以下では 2 列固定をやめて 1 列にし、ページ全体の縦スクロールで本文に到達できるようにします。高さが低い画面（720×430 など）でも、選択中のプロシージャ名・参照技法（ID・英語名・日本語名）・注意書きは省略せず、1 行に詰めて表示します（全文は `title` でも確認可能）。設定モーダルの説明も低い高さでは 1 行要約に切り替わります。
@@ -54,7 +54,7 @@ tlpt-payload-generator/
 | `.github/workflows/ci.yml` | Pull Request でビルド・検証のみを実行するワークフロー。Pages へのデプロイは行わない。 |
 | `src/template.html` | 画面の HTML・CSS・JS テンプレート。`DATA` と script/style ハッシュを差し込みます。右ペインのインライン入力は実行時に JavaScript で生成します。 |
 | `src/build.py` | `src/template.html` と `src/data/*` を読み、`dist/site/index.html` を生成するビルドスクリプト。 |
-| `src/data/payload-commands.yaml` | 表示内容の YAML 正本。18 フェーズ、129 グループ、329 件の見本と各エントリの参考リンク（1〜4 件）を管理します。PyYAML の安全なローダーで読み込み、重複キーはビルドエラーになります。 |
+| `src/data/payload-commands.yaml` | 表示内容の YAML 正本。18 フェーズ、129 グループ、348 件の見本と各エントリの参考リンク（1〜4 件）を管理します。PyYAML の安全なローダーで読み込み、重複キーはビルドエラーになります。 |
 | `src/data/attack-catalog.json` | 技法 ID・英語名・日本語名の参照カタログ。 |
 | `src/data/MITRE-LICENSE.txt` | MITRE ATT&CK の著作権表示・利用条件。 |
 | `tools/package.py` | ビルドと検証の入口。`--check` で既存出力と再生成結果の一致および安全検査を実行。`--help` で使い方を表示。 |
@@ -144,7 +144,7 @@ Orange Cyberdefense の AD mindmap（2025-03 版、`ocd-mindmaps/excalimap/mindm
 オーナー承認により、プロキシチェーン経由で運用ホストから実行する Linux/Python 製 AD ツールも追加対象としました。Windows ネイティブ手順と既存の ATT&CK マッピング・フェーズ構成は維持しています。
 
 - 新規エントリ（5 エントリ / 20 見本）
-  - `P13 T1110.002 Password Cracking`（6 見本）: hashcat による NTLM / NetNTLMv2 / Kerberos TGS / AS-REP 解析、john による NTLM 解析、オフライン解析の ROE 注記
+  - `P13 T1110.002 Password Cracking`（25 見本）: hashcat による LM / NTLM / NetNTLMv1 / NetNTLMv2 / Kerberos TGS（RC4・AES128・AES256）/ AS-REP / MS-Cache v2 / Timeroast / SCCM PXE（AES128・AES256）解析、ルール・マスク・`--show` 例、john による LM / NetNTLMv1 / NetNTLMv2 / krb5tgs / krb5asrep / mscash2 / timeroast 解析、モード対応と ROE 注記
   - `P13 T1110.003 Password Spraying`（3 見本）: `proxychains4 nxc` と `kerbrute` によるスプレー、ロックアウト前提の ROE 注記
   - `P14 T1557.001 Name Resolution Poisoning and SMB Relay`（4 見本）: `responder`、`mitm6`、`proxychains4 ntlmrelayx.py`、MITM/リレーの ROE 注記
   - `P14 T1187 Forced Authentication`（4 見本）: `proxychains4 petitpotam.py` / `coercer.py` / `printerbug.py`、強制認証の ROE 注記
@@ -169,9 +169,9 @@ TLPT／レッドチーム実務での使用頻度と検知・検証価値を見�
 
 ### 参考リンク（References）
 
-各エントリには、その手法・コマンドに対応する公開資料への参考リンクを 1〜4 件付与しています（合計 310 件、129 エントリすべてに 1 件以上）。
+各エントリには、その手法・コマンドに対応する公開資料への参考リンクを 1〜4 件付与しています（合計 311 件、129 エントリすべてに 1 件以上）。
 
-- 内訳: MITRE ATT&CK 129 件、Atomic Red Team 110 件、Orange Cyberdefense AD Mindmap 31 件、LOLBAS 13 件、HackTricks 10 件、The Hacker Recipes 9 件、PayloadsAllTheThings 7 件、ired.team 1 件。
+- 内訳: MITRE ATT&CK 129 件、Atomic Red Team 110 件、Orange Cyberdefense AD Mindmap 31 件、LOLBAS 13 件、HackTricks 10 件、The Hacker Recipes 9 件、PayloadsAllTheThings 7 件、ired.team 1 件、hashcat Wiki 1 件。
 - 全 URL は実在・到達可能であることを確認済みです。固有ページが見つからないエントリは MITRE ATT&CK の該当技術ページを確実なリファレンスとして使っています。GTFOBins は Linux ローカル権限昇格向けで本データの AD 手順には該当しないため使用していません。
 - URL はビルド時に `urlsplit` で `https`・ホスト必須・資格情報なし・制御文字なしを検証し、`tools/package.py --check` でも生成データを再検証します。画面側でも `new URL()` で `https:` のみを許可して描画します。
 - 画面では詳細パネル末尾（コピー結果の下）に「参考リンク N件」と注記「外部サイト・新しいタブで開きます」を表示します。1 行 1 件の縦リストで、1〜3 件は全件表示、4 件以上は先頭 3 件と `<details>`（「ほか N 件を表示」）に分けます。各リンクは `target="_blank" rel="noopener noreferrer"` で開き、スクリーンリーダー向けに外部サイト・新しいタブで開く旨を付加します。
@@ -192,7 +192,7 @@ python3 tools/package.py --check
 ```
 
 - `python3 tools/package.py` は `src/template.html` と `src/data/*` から `dist/site/index.html` を生成し、内容を検証します。同じ入力からは常に同じ HTML が生成されます。
-- `python3 tools/package.py --check` は既存の `dist/site/index.html` を再生成結果とバイト単位で比較し、単一 HTML、script/style ハッシュと CSP、script ブロック数、examples の件数・形（18 フェーズ・フェーズ3〜17の129グループ・329件・フェーズ18は空、サブテクニックの親参照）、カタログとの ID・名称一致とサンプル ID の一意性・形式、参考リンク（1〜4 件・ラベルと URL・https のみ・重複なし）、ラベルの長さ・重複・空本文の不在、本文の完全重複の不在、静的な8個の input とフィールド順、PASS 固定マスク、設定ダイアログと設定ボタン、旧参照 UI／カタログの不在、外部通信・フォーム・危険 API の不在（許可するクリップボード書き込みとコピー限定フォールバック以外）、プライベートパス・未置換プレースホルダの不在、バージョンを検証します。右ペインのインライン入力は実行時生成のため、静的な input 数の検証は従来どおり 8 個です。ファイルは変更しません。
+- `python3 tools/package.py --check` は既存の `dist/site/index.html` を再生成結果とバイト単位で比較し、単一 HTML、script/style ハッシュと CSP、script ブロック数、examples の件数・形（18 フェーズ・フェーズ3〜17の129グループ・348件・フェーズ18は空、サブテクニックの親参照）、カタログとの ID・名称一致とサンプル ID の一意性・形式、参考リンク（1〜4 件・ラベルと URL・https のみ・重複なし）、ラベルの長さ・重複・空本文の不在、本文の完全重複の不在、静的な8個の input とフィールド順、PASS 固定マスク、設定ダイアログと設定ボタン、旧参照 UI／カタログの不在、外部通信・フォーム・危険 API の不在（許可するクリップボード書き込みとコピー限定フォールバック以外）、プライベートパス・未置換プレースホルダの不在、バージョンを検証します。右ペインのインライン入力は実行時生成のため、静的な input 数の検証は従来どおり 8 個です。ファイルは変更しません。
 - `python3 tools/package.py --help` は使い方を表示します。
 - `python3 src/build.py` でも同じ HTML を生成できます（任意で出力先パスを指定可能）。
 

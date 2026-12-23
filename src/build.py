@@ -26,7 +26,7 @@ PHASE_COUNT = 18
 PHASE_MIN = 3
 PHASE_MAX = 17
 GROUP_COUNT = 129
-SAMPLE_COUNT = 329
+SAMPLE_COUNT = 348
 TOKENS = ['LHOST', 'LPORT', 'RHOST', 'RPORT', 'USER', 'PASS', 'DOMAIN', 'PID', 'EXFIL']
 # 種別・危険度の表示は type とラベル先頭の接頭辞に寄せる（本文に混ぜない）。
 LABEL_PREFIXES = ('【高リスク】', '【要管理者】', '【非推奨】', '【ROE必須】', '【要確認】')

@@ -4,7 +4,7 @@ UKC の 18 フェーズと MITRE ATT&CK の分類名を参照しながら、TLPT
 
 ## 画面の概要
 
-- 全 18 フェーズのうち、見本がある 15 フェーズ（3〜17）で 126 グループ・260 件を表示します。左のツリーでテクニックとプロシージャを選び、右のプレビューで内容を確認します。見本はすべて Windows 10/11・Server 2019/2022 を想定した Windows 専用の例です（Linux/macOS/クラウド専用の見本は含めません）。
+- 全 18 フェーズのうち、見本がある 15 フェーズ（3〜17）で 121 グループ・251 件を表示します。左のツリーでテクニックとプロシージャを選び、右のプレビューで内容を確認します。見本はすべて Windows 10/11・Server 2019/2022 を想定した Windows 専用の例です（Linux/macOS/クラウド専用の見本は含めません）。
 - 横レールには 18 フェーズの正式な英語名を番号付きで表示し、IN（初期侵入）・THROUGH（内部伝播）・OUT（目的遂行）の 3 帯を見出しと控えめな色（ローズ／アンバー／ティール）で区別します。各帯は `role="group"` と帯名の `aria-label` を持ち、帯見出しは狭い画面でも省略しません。現在フェーズは反転表示です。
 - レールは常に 1 段のストリップで、広い画面では 3 帯を横幅に配分し、狭い画面・低い高さではセル幅を保って横スクロールします。フェーズ名は 11px 以上を目安にし、セルは最長単語より狭くならないようにしています。表示例のないフェーズは「例なし」を併記し、読めるコントラストを保ちます。横スクロールはキーボードの左右矢印・Home/End でも操作できます。
 - 幅 700px 以下では 2 列固定をやめて 1 列にし、ページ全体の縦スクロールで本文に到達できるようにします。高さが低い画面（720×430 など）でも、選択中のプロシージャ名・参照技法（ID・英語名・日本語名）・注意書きは省略せず、1 行に詰めて表示します（全文は `title` でも確認可能）。設定モーダルの説明も低い高さでは 1 行要約に切り替わります。
@@ -52,7 +52,7 @@ tlpt-payload-generator/
 | `.github/workflows/ci.yml` | Pull Request でビルド・検証のみを実行するワークフロー。Pages へのデプロイは行わない。 |
 | `src/template.html` | 画面の HTML・CSS・JS テンプレート。`DATA` と script/style ハッシュを差し込みます。右ペインのインライン入力は実行時に JavaScript で生成します。 |
 | `src/build.py` | `src/template.html` と `src/data/*` を読み、`dist/site/index.html` を生成するビルドスクリプト。 |
-| `src/data/payload-commands.yaml` | 表示内容の YAML 正本。18 フェーズ、126 グループ、260 件の見本を管理します。PyYAML の安全なローダーで読み込み、重複キーはビルドエラーになります。 |
+| `src/data/payload-commands.yaml` | 表示内容の YAML 正本。18 フェーズ、121 グループ、251 件の見本を管理します。PyYAML の安全なローダーで読み込み、重複キーはビルドエラーになります。 |
 | `src/data/attack-catalog.json` | 技法 ID・英語名・日本語名の参照カタログ。 |
 | `src/data/MITRE-LICENSE.txt` | MITRE ATT&CK の著作権表示・利用条件。 |
 | `tools/package.py` | ビルドと検証の入口。`--check` で既存出力と再生成結果の一致および安全検査を実行。`--help` で使い方を表示。 |
@@ -80,7 +80,7 @@ Pull Request では `.github/workflows/ci.yml` が `src/**`、`tools/package.py`
 - コマンド例（`cmd`）の本文に日本語注記の括弧や `→`、省略記号 `...` を混ぜないこと。
 - エントリがフェーズ昇順・フェーズ内はテクニック ID 昇順で並び、見本 ID がフェーズごとに `<phase>-NN` の連番であること。
 
-`wmic` は現行の `Get-CimInstance` / `Invoke-CimMethod` に更新し、`certutil -urlcache`、`bitsadmin`、`mshta`、`rundll32` の JavaScript 実行、`cmstp`、`odbcconf`、`regasm`/`regsvcs`、PowerShell 2.0 ダウングレードなどのレガシー手法は `【非推奨】` を付けて代替手段と検知上の注意を示します。`RPORT` は SSH 接続・SCP 転送（`ssh.exe -p {{RPORT}}`、`scp.exe -P {{RPORT}}`）や公開 RDP 接続（`mstsc /v:{{RHOST}}:{{RPORT}}`）の見本で使用します。`PASS` は固定マスク（`****`）のままで、入力欄は設けません。
+`wmic` は現行の `Get-CimInstance` / `Invoke-CimMethod` に更新し、`certutil -urlcache`、`bitsadmin`、`mshta`、`regsvr32`、`rundll32` の JavaScript 実行などのレガシー手法は `【非推奨】` を付けて代替手段と検知上の注意を示します。`RPORT` は SSH 接続・SCP 転送（`ssh.exe -p {{RPORT}}`、`scp.exe -P {{RPORT}}`）や公開 RDP 接続（`mstsc /v:{{RHOST}}:{{RPORT}}`）の見本で使用します。`PASS` は固定マスク（`****`）のままで、入力欄は設けません。
 
 ### Windows専用方針とフェーズ17・18
 
@@ -108,14 +108,23 @@ Pull Request では `.github/workflows/ci.yml` が `src/**`、`tools/package.py`
 
 MITRE ATT&CK、Atomic Red Team、LOLBAS、HackTricks、PayloadsAllTheThings、The Hacker Recipes、WADComs などの公開資料と、TIBER-EU／DORA TLPT の検証観点を照らし、Windows/AD の TLPT で再現価値の高い TTP を追加・修正しました（Windows 専用方針は維持）。
 
-- 永続化: `T1197 BITS Jobs`、`T1546.013 PowerShell Profile`、`T1546.015 COM Hijacking`、`T1547.004 Winlogon Helper DLL`
+- 永続化: `T1197 BITS Jobs`、`T1546.013 PowerShell Profile`、`T1546.015 COM Hijacking`
 - 防御回避: `T1564.004 NTFS File Attributes`（代替データストリーム）
 - 踏み台: `T1090 Proxy` に SSH 動的 SOCKS と netsh portproxy、`T1572 Protocol Tunneling` に SSH リモートポートフォワード
 - 探索: `T1016 System Network Configuration Discovery`、`T1046 Network Service Discovery`、`T1124 System Time Discovery`、`T1201 Password Policy Discovery`、`T1518.001 Security Software Discovery`、`T1615 Group Policy Discovery`、`T1654 Log Enumeration`、`T1082` の更新プログラム確認、`T1217` の Edge/Firefox 探索
-- 実行: `T1218.003 CMSTP`、`T1218.008 Odbcconf`、`T1218.009 Regsvcs/Regasm`（いずれも `【非推奨】`）
 - 資格情報アクセス: `T1003.004 LSA Secrets`、`T1003.005 Cached Domain Credentials`、`T1552.002 Credentials in Registry`、Rubeus による Kerberoast/AS-REP、Chrome の Login Data 複製
 - 横展開・持ち出し: Restricted Admin RDP、`winrs`、`T1029 Scheduled Transfer`
 - 既存コマンドの修正: Procdump/PsExec の `-accepteula` 追加、Invoke-WebRequest の `-UseBasicParsing`、MSBuild/InstallUtil のフルパス化、rundll32 JavaScript の `document.write();` 追加、VM 判別への Hyper-V 追加、ブラウザ資格情報注記の App-Bound Encryption 追記、VSS 注記の誤記修正
+
+### 低頻度・陳腐化 TTP の削除
+
+TLPT／レッドチーム実務での使用頻度と検知・検証価値を見直し、以下を削除しました。
+
+- エントリ: `T1546.009 AppCert DLLs`、`T1547.004 Winlogon Helper DLL`、`T1218.003 CMSTP`、`T1218.008 Odbcconf`、`T1218.009 Regsvcs/Regasm`
+  - 現行の Windows 10/11・Server 2019/2022 環境での利用機会が限られ、代替手段（Run キー／サービス、`rundll32`／`regsvr32`、`InstallUtil` 等）で検証を代替できるため。AppCert DLLs と Winlogon 改変は再起動・ログオン不能など影響が大きく、実務での反復利用に向きません。
+- 見本: PowerShell 2.0 ダウングレード（`T1059.001`）、`pcalua` 経由実行（`T1202`）
+  - PowerShell 2.0 エンジンは対象 OS で既定無効・削除済み、`pcalua` は環境により存在せず挙動が不安定なため削除しました。`T1059.001` と `T1202` のエントリは現行手段（PowerShell の通常実行、`forfiles`）を残して維持しています。
+- 一方、`certutil -urlcache`、`bitsadmin`、`mshta`、`regsvr32`、`rundll32` の JavaScript 実行などは実在アクターによる使用が継続し、検知・検証価値が高いため `【非推奨】` 付きで残しています。
 
 ### 残る中・低優先度候補
 
@@ -132,7 +141,7 @@ python3 tools/package.py --check
 ```
 
 - `python3 tools/package.py` は `src/template.html` と `src/data/*` から `dist/site/index.html` を生成し、内容を検証します。同じ入力からは常に同じ HTML が生成されます。
-- `python3 tools/package.py --check` は既存の `dist/site/index.html` を再生成結果とバイト単位で比較し、単一 HTML、script/style ハッシュと CSP、script ブロック数、examples の件数・形（18 フェーズ・フェーズ3〜17の126グループ・260件・フェーズ18は空、サブテクニックの親参照）、カタログとの ID・名称一致とサンプル ID の一意性・形式、ラベルの長さ・重複・空本文の不在、本文の完全重複の不在、静的な8個の input とフィールド順、PASS 固定マスク、設定ダイアログと設定ボタン、旧参照 UI／カタログの不在、外部通信・フォーム・危険 API の不在（許可するクリップボード書き込みとコピー限定フォールバック以外）、プライベートパス・未置換プレースホルダの不在、バージョンを検証します。右ペインのインライン入力は実行時生成のため、静的な input 数の検証は従来どおり 8 個です。ファイルは変更しません。
+- `python3 tools/package.py --check` は既存の `dist/site/index.html` を再生成結果とバイト単位で比較し、単一 HTML、script/style ハッシュと CSP、script ブロック数、examples の件数・形（18 フェーズ・フェーズ3〜17の121グループ・251件・フェーズ18は空、サブテクニックの親参照）、カタログとの ID・名称一致とサンプル ID の一意性・形式、ラベルの長さ・重複・空本文の不在、本文の完全重複の不在、静的な8個の input とフィールド順、PASS 固定マスク、設定ダイアログと設定ボタン、旧参照 UI／カタログの不在、外部通信・フォーム・危険 API の不在（許可するクリップボード書き込みとコピー限定フォールバック以外）、プライベートパス・未置換プレースホルダの不在、バージョンを検証します。右ペインのインライン入力は実行時生成のため、静的な input 数の検証は従来どおり 8 個です。ファイルは変更しません。
 - `python3 tools/package.py --help` は使い方を表示します。
 - `python3 src/build.py` でも同じ HTML を生成できます（任意で出力先パスを指定可能）。
 
